@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymAPP, Екран 3: Режим тренування</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="review-topbar">
+    <div class="review-topbar-inner">
+      <div class="review-meta">
+        <span class="review-brand">GymAPP, макети дизайну</span>
+        <span class="review-milestone">Віха 1: Приймальний сценарій</span>
+      </div>
+      <nav class="review-nav" aria-label="Навігація по макетах">
+        <a class="review-nav-link" href="index.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="14" x2="13" y2="14"></line></svg>
+          <span>Огляд і дизайн-система</span>
+        </a>
+        <a class="review-nav-link" href="screen-1-home.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
+          <span>Екран 1: Головна</span>
+        </a>
+        <a class="review-nav-link" href="screen-2-exercises.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="7" x2="20" y2="7"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="17" x2="20" y2="17"></line><rect x="4" y="5" width="3" height="3"></rect><rect x="4" y="10.5" width="3" height="3"></rect><rect x="4" y="16" width="3" height="3"></rect></svg>
+          <span>Екран 2: Підбір вправ</span>
+        </a>
+        <a class="review-nav-link is-current" href="screen-3-workout.html" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 15 15"></polyline><line x1="9" y1="2" x2="15" y2="2"></line></svg>
+          <span>Екран 3: Режим тренування</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio-page">
+    <section class="studio-intro" aria-labelledby="screen3-intro-title">
+      <p class="studio-eyebrow">Задача #3, #9</p>
+      <h1 class="studio-title" id="screen3-intro-title">Екран 3: Режим тренування</h1>
+      <p class="studio-desc">Простий лінійний режим з великим таймером, зрозумілим індикатором кроку «Вправа 2 з 5», ілюстрацією виконання сидячи на стільці, паузою та підтвердженням виходу.</p>
+    </section>
+
+    <section class="artboard-stage" aria-label="Основний макет режиму тренування">
+      <span class="artboard-label">Основний стан: активна вправа з таймером</span>
+      <div class="phone-frame">
+        <div class="app-header">
+          <div class="brand-row">
+            <span class="brand-name">GymAPP</span>
+            <span class="brand-subtitle">Домашні тренування</span>
+          </div>
+          <div class="utility-row">
+            <a class="btn btn-secondary btn--compact" href="screen-2-exercises.html#accessibility-state">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"></path><path d="M9 7v11"></path><path d="M14 12h6"></path><path d="M17 12v6"></path></svg>
+              <span>Доступність</span>
+            </a>
+            <a class="btn btn-secondary btn--compact" href="screen-2-exercises.html#help-state">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path><line x1="12" y1="17.5" x2="12.01" y2="17.5"></line></svg>
+              <span>Допомога</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="phone-screen-body">
+          <div class="screen-topbar">
+            <a class="btn btn-secondary" href="screen-1-home.html">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+              <span>Назад</span>
+            </a>
+            <span class="step-counter">Вправа 2 з 5</span>
+          </div>
+
+          <section class="workout-card" aria-labelledby="active-exercise-title">
+            <div class="exercise-meta-row">
+              <span class="eyebrow">Ранкова розминка</span>
+              <span class="badge badge--seated">Можна сидячи</span>
+            </div>
+
+            <h1 class="screen-title" id="active-exercise-title">М'які кола плечима</h1>
+
+            <div class="illustration-box">
+              <svg class="exercise-illustration" viewBox="0 0 240 170" fill="none" role="img" aria-label="Схема виконання вправи сидячи на стільці: плавні оберти плечима">
+                <line x1="24" y1="154" x2="216" y2="154" stroke="#48453E" stroke-width="3" stroke-linecap="round"></line>
+                <path d="M72 64V154" stroke="#48453E" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M72 112H130" stroke="#48453E" stroke-width="4" stroke-linecap="round"></path>
+                <path d="M126 112V154" stroke="#48453E" stroke-width="4" stroke-linecap="round"></path>
+                <circle cx="104" cy="40" r="14" stroke="#1B1A17" stroke-width="4" fill="#FBF9F4"></circle>
+                <path d="M104 54V104H138L142 150" stroke="#1B1A17" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M104 68L130 88L146 84" stroke="#1D5A38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M84 68C76 58 84 48 94 52" stroke="#1D5A38" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M124 68C134 58 126 48 116 52" stroke="#1D5A38" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+              <span class="illustration-caption">Виконання сидячи на стільці</span>
+            </div>
+
+            <p class="body-copy">Сядьте рівно на стільці та опустіть руки вздовж тіла. Повільно описуйте плечима м'які кола назад і дихайте спокійно.</p>
+
+            <div class="timer-box">
+              <span class="timer-status">Триває вправа</span>
+              <div class="timer-digits">01:35</div>
+              <div class="progress-track" aria-label="Пройдена частина вправи">
+                <div class="progress-fill" style="width: 35%;"></div>
+              </div>
+            </div>
+
+            <div class="workout-controls">
+              <a class="btn btn-accent btn-full" href="#pause-state">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+                <span>Пауза</span>
+              </a>
+              <div class="controls-pair">
+                <a class="btn btn-secondary btn--compact" href="screen-3-workout.html">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                  <span>Пропустити</span>
+                </a>
+                <a class="btn btn-secondary btn--compact" href="#exit-confirm-state">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+                  <span>Завершити</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <footer class="app-footer">
+            <div class="disclaimer-box">Контент про вправи демонстраційний, це не медична порада</div>
+            <a class="btn btn-secondary btn-full" href="index.html#privacy">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><polyline points="14 3 14 8 19 8"></polyline><line x1="10" y1="13" x2="16" y2="13"></line><line x1="10" y1="17" x2="14" y2="17"></line></svg>
+              <span>Політика конфіденційності</span>
+            </a>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section class="companion-section" aria-labelledby="workout-states-title">
+      <h2 class="companion-heading" id="workout-states-title">Критичні стани режиму тренування</h2>
+      <div class="companion-grid">
+        <div class="companion-slot" id="pause-state">
+          <span class="artboard-label">Стан А: Тренування на паузі (#3)</span>
+          <div class="phone-frame">
+            <div class="app-header">
+              <div class="brand-row">
+                <span class="brand-name">GymAPP</span>
+                <span class="brand-subtitle">Домашні тренування</span>
+              </div>
+              <div class="utility-row">
+                <a class="btn btn-secondary btn--compact" href="screen-2-exercises.html#accessibility-state">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"></path><path d="M9 7v11"></path><path d="M14 12h6"></path><path d="M17 12v6"></path></svg>
+                  <span>Доступність</span>
+                </a>
+                <a class="btn btn-secondary btn--compact" href="screen-2-exercises.html#help-state">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path><line x1="12" y1="17.5" x2="12.01" y2="17.5"></line></svg>
+                  <span>Допомога</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="phone-screen-body">
+              <div class="screen-topbar">
+                <a class="btn btn-secondary" href="#exit-confirm-state">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+                  <span>Назад</span>
+                </a>
+                <span class="step-counter">Вправа 2 з 5</span>
+              </div>
+
+              <div class="workout-card">
+                <h3 class="section-title">М'які кола плечима</h3>
+                <p class="body-copy">Відпочиньте стільки, скільки потрібно. Час зупинено і збережено.</p>
+
+                <div class="timer-box timer-box--paused">
+                  <span class="timer-status timer-status--paused">На паузі</span>
+                  <div class="timer-digits">01:35</div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: 35%;"></div>
+                  </div>
+                </div>
+
+                <div class="workout-controls">
+                  <a class="btn btn-primary btn-full" href="screen-3-workout.html">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                    <span>Продовжити</span>
+                  </a>
+                  <a class="btn btn-secondary btn-full" href="screen-1-home.html">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
+                    <span>На головну</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="companion-slot" id="exit-confirm-state">
+          <span class="artboard-label">Стан Б: Підтвердження виходу (#9)</span>
+          <div class="phone-frame phone-frame--relative">
+            <div class="app-header">
+              <div class="brand-row">
+                <span class="brand-name">GymAPP</span>
+                <span class="brand-subtitle">Домашні тренування</span>
+              </div>
+              <div class="utility-row">
+                <span class="btn btn-secondary btn--compact">Доступність</span>
+                <span class="btn btn-secondary btn--compact">Допомога</span>
+              </div>
+            </div>
+
+            <div class="confirm-overlay-mockup">
+              <div class="phone-screen-body" aria-hidden="true">
+                <div class="workout-card">
+                  <h3 class="section-title">М'які кола плечима</h3>
+                  <div class="timer-box">
+                    <div class="timer-digits">01:35</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="confirm-backdrop">
+                <div class="confirm-card" role="dialog" aria-labelledby="confirm-exit-heading">
+                  <h3 class="section-title" id="confirm-exit-heading">Завершити тренування?</h3>
+                  <p class="body-copy">Ви зробили 1 з 5 вправ. Якщо вийти зараз, тренування можна буде почати знову з головної сторінки.</p>
+                  <div class="confirm-actions">
+                    <a class="btn btn-primary btn-full" href="screen-3-workout.html">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                      <span>Продовжити заняття</span>
+                    </a>
+                    <a class="btn btn-accent btn-full" href="screen-1-home.html">
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
+                      <span>Завершити і на головну</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
