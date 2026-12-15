@@ -15,6 +15,8 @@
 
 Завдання дизайнерці повністю: [zavdannia-dyzaineru.md](zavdannia-dyzaineru.md).
 
+Завдання розробнику повністю: [zavdannia-developeru.md](zavdannia-developeru.md). Коли Ніка закриє #29–#32, бот сам напише Nerty677 у [#33](https://github.com/Denis0958724/GymAPP/issues/33) і поставить мітку `ready-for-dev`.
+
 ## Порядок роботи
 
 ```
