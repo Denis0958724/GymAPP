@@ -17,3 +17,4 @@
 | 02 | 13 грудня 2026 | Денис | [#17–#28](https://github.com/Denis0958724/GymAPP/issues?q=label%3Aux) | [UX-аудит: 12 задач у списку issues](../../ux-audit/board/github-issues-12.png) |
 | 03 | 13 грудня 2026 | Денис | [#17–#28](https://github.com/Denis0958724/GymAPP/issues?q=label%3Aux) | [UX-аудит: картки на дошці в Backlog](../../ux-audit/board/github-board-view.png) |
 | 04 | 13 грудня 2026 | Денис | [#17–#28](https://github.com/Denis0958724/GymAPP/issues?q=label%3Aux) | [Екрани макетів з позначками проблем](../../ux-audit/screenshots/annotated) |
+| 05 | 15 грудня 2026 | Денис | [#34](https://github.com/Denis0958724/GymAPP/issues/34) | [Задачі Зустрічі 2 на дошці в колонці Ready](05-doshka-zustrich-2.png) |
