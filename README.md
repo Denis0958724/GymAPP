@@ -17,10 +17,14 @@ GymAPP — платформа домашніх тренувань для люд�
 - [Проєкт, команда і дослідження ринку](docs/proekt-komanda-doslidzhennia.md) (є також [версія для Word](docs/proekt-komanda-doslidzhennia.docx))
 - [Промпт для дизайну](docs/design-prompt.md)
 - [Скріншоти пошуку і конкурентів](docs/screenshots)
+- [**Зустріч 2: що здаємо**](docs/zustrich-2/README.md) і [завдання дизайнерці](docs/zustrich-2/zavdannia-dyzaineru.md)
+- [UX-аудит макетів (75 / 100)](docs/ux-audit/README.md) і [скіл UX Clarity Inspector](.claude/skills/ux-clarity-inspector/SKILL.md)
+- [Скріншоти роботи і правила, як їх робити](docs/screenshots/4-robota/README.md)
 
 ## Як працюємо
 
 1. Береш задачу на дошці: призначаєш себе (Assignees) і переносиш картку в In progress.
 2. Кожна задача робиться в окремій гілці.
-3. Відкриваєш Pull Request, хтось інший його переглядає (In review).
-4. Після перегляду PR зливається, задача переходить у Done.
+3. Під час роботи робиш скріншоти ([правила](docs/screenshots/4-robota/README.md)).
+4. Відкриваєш Pull Request, хтось інший його переглядає (In review).
+5. Після перегляду PR зливається, задача переходить у Done.
