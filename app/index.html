@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymAPP — Домашні тренування</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app-body">
+  <div class="app-shell" id="app-shell">
+    <header class="app-header">
+      <div class="brand-row">
+        <span class="brand-name">GymAPP</span>
+        <span class="brand-subtitle" id="header-subtitle">Домашні тренування</span>
+      </div>
+      <div class="utility-row">
+        <button type="button" class="btn btn-secondary btn--compact" id="nav-text-btn" data-nav="text">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"></path><path d="M9 7v11"></path><path d="M14 12h6"></path><path d="M17 12v6"></path></svg>
+          <span>Більший текст</span>
+        </button>
+        <button type="button" class="btn btn-secondary btn--compact" id="nav-help-btn" data-nav="help">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path><line x1="12" y1="17.5" x2="12.01" y2="17.5"></line></svg>
+          <span>Допомога</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="phone-screen-body">
+      <!-- Screen 1 & 2: Home -->
+      <section data-screen="home" aria-labelledby="home-heading">
+        <div class="section-block">
+          <section class="plan-card" aria-labelledby="home-heading">
+            <div class="plan-band">
+              <span class="eyebrow" id="home-band-eyebrow">План на сьогодні</span>
+              <span class="badge badge--seated" id="home-band-badge">Можна сидячи</span>
+            </div>
+            <div class="plan-card-body">
+              <h1 class="screen-title" id="home-heading" tabindex="-1">Ранкова розминка для суглобів</h1>
+
+              <div class="plan-meta-grid">
+                <div class="meta-cell">
+                  <span class="meta-label" id="home-meta1-label">Тривалість</span>
+                  <span class="meta-value" id="home-meta1-value">8 хвилин</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-label" id="home-meta2-label">Кількість</span>
+                  <span class="meta-value" id="home-meta2-value">4 вправи</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-label">Темп</span>
+                  <span class="meta-value" id="home-meta-pace">Спокійний</span>
+                </div>
+                <div class="meta-cell">
+                  <span class="meta-label">Формат</span>
+                  <span class="meta-value" id="home-meta-format">Вдома</span>
+                </div>
+              </div>
+
+              <div class="progress-summary">
+                <p class="progress-caption" id="home-progress-caption">Виконано 0 з 4 вправ</p>
+                <div class="progress-track" id="home-progress-track" aria-label="Прогрес дня: виконано 0 з 4 вправ">
+                  <div class="progress-fill" id="home-progress-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <div class="plan-cta-wrap">
+                <button type="button" class="btn btn-primary btn-full" id="home-start-btn">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                  <span id="home-start-label">Почати тренування</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <button type="button" class="btn btn-secondary btn-full" id="home-pick-btn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="7" x2="20" y2="7"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="17" x2="20" y2="17"></line><rect x="4" y="5" width="3" height="3"></rect><rect x="4" y="10.5" width="3" height="3"></rect><rect x="4" y="16" width="3" height="3"></rect></svg>
+            <span>Підібрати інші вправи</span>
+          </button>
+
+          <section class="section-block" aria-labelledby="today-list-heading">
+            <h2 class="section-title" id="today-list-heading">Вправи на сьогодні</h2>
+            <ol class="exercise-list" id="home-exercise-list"></ol>
+          </section>
+        </div>
+      </section>
+
+      <!-- Screen 3: Pick Exercises -->
+      <section data-screen="exercises" aria-labelledby="exercises-heading" hidden>
+        <div class="section-block">
+          <div class="screen-topbar">
+            <button type="button" class="btn btn-secondary" data-action="go-home">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+              <span>Назад</span>
+            </button>
+            <span class="step-counter">Підбір вправ</span>
+          </div>
+
+          <h1 class="screen-title" id="exercises-heading" tabindex="-1">Підбір вправ</h1>
+          <p class="body-copy">Оберіть коротке тренування на сьогодні. Усі вправи виконуються вдома без додаткового обладнання.</p>
+
+          <div class="filter-group">
+            <span class="filter-label">Показати:</span>
+            <div class="filter-row">
+              <button type="button" class="btn btn-primary btn--compact" id="filter-all-btn" data-filter="all" aria-pressed="true">Усі вправи</button>
+              <button type="button" class="btn btn-secondary btn--compact" id="filter-chair-btn" data-filter="chair-only" aria-pressed="false">Лише на стільці</button>
+            </div>
+            <p class="filter-result" id="exercises-filter-result">Знайдено 3 комплекси</p>
+          </div>
+
+          <ul class="program-list" id="exercises-list"></ul>
+        </div>
+      </section>
+
+      <!-- Screen 4 & 5: Active Workout & Pause -->
+      <section data-screen="workout" aria-labelledby="workout-heading" hidden>
+        <div class="section-block">
+          <div class="screen-topbar">
+            <button type="button" class="btn btn-secondary" id="workout-back-btn" data-action="request-exit">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+              <span>Назад</span>
+            </button>
+            <span class="step-counter" id="workout-step-counter">Вправа 1 з 4</span>
+          </div>
+
+          <div class="undo-banner" id="undo-banner" role="status" hidden>
+            <h2 class="section-title">Вправу пропущено</h2>
+            <p class="body-copy" id="undo-text"></p>
+            <button type="button" class="btn btn-primary btn-full" id="undo-skip-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h11a4 4 0 0 1 0 8h-1"></path></svg>
+              <span id="undo-skip-label">Скасувати</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-full" id="undo-finish-btn" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>
+              <span>Перейти до завершення</span>
+            </button>
+          </div>
+
+          <section class="workout-card" id="workout-card" aria-labelledby="workout-heading">
+            <div class="workout-badge-row">
+              <span class="eyebrow" id="workout-eyebrow">Ранкова розминка</span>
+              <span class="badge badge--seated" id="workout-chair-badge">Можна сидячи</span>
+            </div>
+            <h1 class="screen-title" id="workout-heading" tabindex="-1">Плавні повороти голови</h1>
+
+            <div class="illustration-box">
+              <div id="workout-illustration"></div>
+              <span class="illustration-caption" id="workout-illustration-caption"></span>
+            </div>
+
+            <p class="body-copy" id="workout-instruction"></p>
+
+            <div class="pause-notice" id="pause-notice" hidden>
+              Тренування на паузі. Час збережено. Відпочиньте стільки, скільки потрібно.
+            </div>
+
+            <div class="timer-box" id="timer-box">
+              <span class="timer-status" id="timer-status">Триває вправа</span>
+              <div class="timer-digits" id="timer-digits">02:00</div>
+              <p class="timer-meaning" id="timer-meaning">Залишилось 2 хв</p>
+              <div class="progress-row-meta">
+                <span>Виконання вправи</span>
+                <span id="timer-percent">0 % вправи</span>
+              </div>
+              <div class="progress-track" id="timer-progress-track" aria-label="Виконано 0 відсотків вправи">
+                <div class="progress-fill" id="timer-progress-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="workout-controls">
+              <button type="button" class="btn btn-accent btn-full" id="toggle-pause-btn">
+                <svg class="icon" id="toggle-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+                <span id="toggle-pause-label">Пауза</span>
+              </button>
+
+              <button type="button" class="btn btn-secondary btn-full" id="skip-exercise-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                <span>Пропустити вправу</span>
+              </button>
+
+              <div class="exit-zone">
+                <button type="button" class="btn btn-quiet btn-full" id="pause-home-btn" data-action="request-exit" hidden>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
+                  <span>На головну</span>
+                </button>
+                <button type="button" class="btn btn-quiet btn-full" id="finish-workout-btn" data-action="request-exit">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+                  <span>Завершити тренування</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Screen 7: Workout Complete -->
+      <section data-screen="done" aria-labelledby="done-heading" hidden>
+        <section class="complete-card" aria-labelledby="done-heading">
+          <span class="eyebrow">Комплекс виконано</span>
+          <h1 class="screen-title" id="done-heading" tabindex="-1">Тренування завершено</h1>
+          <p class="body-copy" id="done-summary">Чудова робота! Ви спокійно завершили тренування. Сьогоднішній результат збережено.</p>
+
+          <div class="complete-stats">
+            <div class="meta-cell">
+              <span class="meta-label">Виконано</span>
+              <span class="meta-value" id="done-exercises-stat">4 з 4 вправ</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-label">Час заняття</span>
+              <span class="meta-value" id="done-time-stat">8 хвилин</span>
+            </div>
+          </div>
+
+          <div class="workout-controls">
+            <button type="button" class="btn btn-primary btn-full" id="done-home-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
+              <span>На головну</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-full" id="done-trainer-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.86 19.86 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>Подзвонити тренеру</span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <!-- Screen 8: Help -->
+      <section data-screen="help" aria-labelledby="help-heading" hidden>
+        <div class="section-block">
+          <div class="screen-topbar">
+            <button type="button" class="btn btn-secondary" data-action="go-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+              <span>Назад</span>
+            </button>
+            <span class="step-counter">Допомога</span>
+          </div>
+
+          <h1 class="screen-title" id="help-heading" tabindex="-1">Що робити у застосунку</h1>
+
+          <ol class="help-steps">
+            <li class="help-step">
+              <span class="exercise-num">1</span>
+              <p class="body-copy">Щоб розпочати заняття, натисніть зелену кнопку «Почати тренування» на головній сторінці.</p>
+            </li>
+            <li class="help-step">
+              <span class="exercise-num">2</span>
+              <p class="body-copy">Щоб перепочити, натисніть «Пауза». Час зупиниться і не загубиться.</p>
+            </li>
+            <li class="help-step">
+              <span class="exercise-num">3</span>
+              <p class="body-copy">Позначка «Лише на стільці» означає, що ці вправи не потрібно робити стоячи.</p>
+            </li>
+            <li class="help-step">
+              <span class="exercise-num">4</span>
+              <p class="body-copy">Натисніть «Більший текст» угорі екрана, щоб зробити літери більшими і чіткішими.</p>
+            </li>
+          </ol>
+
+          <section class="trainer-card" id="trainer-contact" aria-labelledby="trainer-help-title">
+            <h2 class="section-title" id="trainer-help-title">Жива допомога тренера клубу</h2>
+            <p class="body-copy">Якщо маєте запитання щодо вправ або застосунку, зателефонуйте черговому тренеру.</p>
+            <a class="trainer-phone" href="tel:0800123456">0 800 123 456</a>
+            <p class="body-copy">Щодня з 9:00 до 19:00, дзвінок безкоштовний.</p>
+          </section>
+        </div>
+      </section>
+
+      <!-- Screen: Larger Text & Contrast -->
+      <section data-screen="text" aria-labelledby="text-heading" hidden>
+        <div class="section-block">
+          <div class="screen-topbar">
+            <button type="button" class="btn btn-secondary" data-action="go-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+              <span>Назад</span>
+            </button>
+            <span class="step-counter">Більший текст</span>
+          </div>
+
+          <h1 class="screen-title" id="text-heading" tabindex="-1">Більший текст і контраст</h1>
+          <p class="body-copy">Тут можна зробити текст більшим і контрастнішим.</p>
+
+          <div class="setting-card">
+            <h2 class="section-title">Розмір тексту</h2>
+            <div class="choice-triple">
+              <button type="button" class="btn btn-secondary btn--compact" data-font-scale="100%" aria-pressed="true">Звичайний (100%)</button>
+              <button type="button" class="btn btn-secondary btn--compact" data-font-scale="125%" aria-pressed="false">Більший (125%)</button>
+              <button type="button" class="btn btn-secondary btn--compact" data-font-scale="150%" aria-pressed="false">Великий (150%)</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h2 class="section-title">Контрастність екрана</h2>
+            <div class="choice-pair">
+              <button type="button" class="btn btn-primary btn--compact" data-contrast="normal" aria-pressed="true">Теплий світлий</button>
+              <button type="button" class="btn btn-secondary btn--compact" data-contrast="high" aria-pressed="false">Підвищений контраст</button>
+            </div>
+          </div>
+
+          <div class="setting-card">
+            <h2 class="card-title">Приклад тексту в застосунку</h2>
+            <p class="body-copy">Великий та чіткий шрифт допомагає зручно читати інструкцію до вправи з відстані витягнутої руки.</p>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-full" data-action="go-back">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>
+            <span>Готово</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Screen: Privacy Policy -->
+      <section data-screen="privacy" aria-labelledby="privacy-heading" hidden>
+        <div class="section-block">
+          <div class="screen-topbar">
+            <button type="button" class="btn btn-secondary" data-action="go-back">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="11 6 5 12 11 18"></polyline></svg>
+              <span>Назад</span>
+            </button>
+            <span class="step-counter">Конфіденційність</span>
+          </div>
+
+          <div class="privacy-section-card">
+            <h1 class="screen-title" id="privacy-heading" tabindex="-1">Політика конфіденційності</h1>
+
+            <div class="privacy-block">
+              <h2 class="card-title">1. Демонстраційний характер</h2>
+              <p class="body-copy">Застосунок GymAPP є навчальним прототипом платформи домашніх тренувань. Реєстрація та обмін даними із сервером відсутні.</p>
+            </div>
+
+            <div class="privacy-block">
+              <h2 class="card-title">2. Особисті та медичні дані</h2>
+              <p class="body-copy">Прогрес тренування та обраний розмір тексту зберігаються лише локально на вашому пристрої. Застосунок не збирає імена чи медичні дані.</p>
+            </div>
+
+            <div class="privacy-block">
+              <h2 class="card-title">3. Застереження щодо безпеки</h2>
+              <div class="disclaimer-box">Контент про вправи демонстраційний, це не медична порада</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <div class="disclaimer-box">Контент про вправи демонстраційний, це не медична порада</div>
+        <button type="button" class="btn btn-secondary btn-full" id="footer-privacy-btn" data-nav="privacy">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><polyline points="14 3 14 8 19 8"></polyline><line x1="10" y1="13" x2="16" y2="13"></line><line x1="10" y1="17" x2="14" y2="17"></line></svg>
+          <span>Політика конфіденційності</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Screen 6: Single Exit Confirmation Dialog -->
+  <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="confirm-exit-heading">
+    <div class="confirm-card">
+      <h2 class="screen-title" id="confirm-exit-heading">Вийти з тренування?</h2>
+      <p class="body-copy" id="exit-dialog-copy">Прогрес збережено. На головній сторінці з'явиться кнопка «Продовжити тренування».</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-primary btn-full" id="exit-cancel-btn" autofocus>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <span>Ні, продовжити</span>
+        </button>
+        <button type="button" class="btn btn-accent btn-full" id="exit-confirm-btn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
+          <span>Так, вийти</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="sr-only" id="timer-live" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
