@@ -230,3 +230,52 @@ body.app-body.high-contrast {
     transform: none;
   }
 }
+
+/* «Більший текст»: 125% / 150% (див. applySettings в app.js) */
+html[data-text-scale="125"] body.app-body { zoom: 1.25; }
+html[data-text-scale="150"] body.app-body { zoom: 1.5; }
+
+/* Заголовки отримують фокус програмно (після переходу між екранами),
+   рамка навколо них виглядає як помилка. Кнопки й посилання рамку фокуса зберігають. */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+/* Більший текст: двоколонкові сітки стають однією колонкою, щоб підписи не наїжджали */
+html[data-text-scale="125"] .plan-meta-grid,
+html[data-text-scale="150"] .plan-meta-grid,
+html[data-text-scale="125"] .complete-stats,
+html[data-text-scale="150"] .complete-stats,
+html[data-text-scale="150"] .filter-row,
+html[data-text-scale="150"] .choice-pair,
+html[data-text-scale="150"] .utility-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-text-scale="150"] .brand-row,
+html[data-text-scale="150"] .screen-topbar {
+  flex-wrap: wrap;
+}
+
+html[data-text-scale="125"] .btn,
+html[data-text-scale="150"] .btn {
+  overflow-wrap: anywhere;
+}
+
+/* Екран тренування на 375×667: «Пауза» має бути видно без прокручування.
+   Назва комплексу дублює «Вправа N з 4» у верхній смузі, тому на цьому екрані її ховаємо. */
+#workout-eyebrow {
+  display: none;
+}
+
+html:not([data-text-scale="125"]):not([data-text-scale="150"]) .utility-row .btn {
+  padding-inline: 10px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+html[data-text-scale="150"] .progress-row-meta {
+  flex-direction: column;
+  align-items: flex-start;
+}

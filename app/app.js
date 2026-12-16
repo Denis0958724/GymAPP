@@ -198,7 +198,9 @@ function announce(text) {
 }
 
 function applySettings() {
-  document.documentElement.style.fontSize = appState.settings.fontSize;
+  // design/styles.css задає розміри в px, тому зміна font-size на <html> нічого не дає.
+  // Масштабуємо весь інтерфейс через CSS zoom: текст і кнопки ростуть разом, верстка перебудовується.
+  document.documentElement.dataset.textScale = appState.settings.fontSize.replace('%', '');
   const isHighContrast = appState.settings.contrast === 'high';
   document.body.classList.toggle('high-contrast', isHighContrast);
   dom.headerSubtitle.textContent = isHighContrast ? 'Підвищений контраст' : 'Домашні тренування';
@@ -718,7 +720,19 @@ function showScreen(screenName) {
   const heading = activeSection.querySelector('h1');
   if (heading) {
     window.requestAnimationFrame(() => {
-      heading.focus();
+      const enlarged = appState.settings.fontSize !== '100%';
+      if (screenName === 'workout' && enlarged) {
+        // З більшим текстом екран не вміщує все: показуємо назву вправи, таймер і «Пауза»
+        // «Пауза» внизу екрана, таймер і назва вправи над нею
+        heading.focus({ preventScroll: true });
+        dom.togglePauseBtn.scrollIntoView({ block: 'end' });
+        // шрифт може довантажитися пізніше й зсунути кнопку — повторюємо після завантаження
+        document.fonts.ready.then(() => {
+          if (appState.currentScreen === 'workout') dom.togglePauseBtn.scrollIntoView({ block: 'end' });
+        });
+      } else {
+        heading.focus();
+      }
     });
   }
 }
