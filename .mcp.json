@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "gym_product": {
+      "command": "node",
+      "args": ["mcp/gym_product/server.js"]
+    },
+    "gym_design": {
+      "command": "node",
+      "args": ["mcp/gym_design/server.js"]
+    },
+    "gym_api": {
+      "command": "node",
+      "args": ["mcp/gym_api/server.js"]
+    }
+  }
+}

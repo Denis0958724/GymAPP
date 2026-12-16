@@ -8,6 +8,7 @@
 
 - **Персональний Skill:** [ui-consistency-checker](.claude/skills/ui-consistency-checker/SKILL.md)
 - **Скрипт перевірки:** [check_ui_consistency.py](.claude/skills/ui-consistency-checker/scripts/check_ui_consistency.py)
+- **MCP-сервер:** [`gym_design`](mcp/gym_design/server.js): `get_button_tokens()`, `check_action_button(width, height, font_size)`. Читає `design/styles.css` і `docs/design-prompt.md`. Тест: [mcp/reports/gym_design.md](mcp/reports/gym_design.md), 7 з 7 викликів. Скіл доповнено кроком 7 «Перевірка головної дії через MCP».
 - **Докази виконання та звіт:**
   - [UI_Consistency_Report.md](docs/skills/ui-consistency-checker/UI_Consistency_Report.md)
   - [execution-proof.md](docs/skills/ui-consistency-checker/execution-proof.md)
@@ -24,10 +25,24 @@
 
 - **Персональний Skill:** [ux-clarity-inspector](.claude/skills/ux-clarity-inspector/SKILL.md)
 - **Звіт:** [UX_Clarity_Report.md](docs/ux-audit/report/UX_Clarity_Report.md)
-- *Примітка:* цей блок заповнює автор Skill перед захистом із деталями запуску та висновком.
+- **MCP-сервер:** [`gym_product`](mcp/gym_product/server.js): `get_senior_requirements()`, `get_workout_flow(goal)`. Читає `docs/proekt-komanda-doslidzhennia.md` і `docs/vymohy/stsenarii-zapusku.md`.
+- **Тест сервера:** [mcp/reports/gym_product.md](mcp/reports/gym_product.md), 7 з 7 викликів.
+- **Скіл оновлено:** розділ «MCP gym_product»: вимоги й ліміти дій беруться з сервера, а не з пам'яті.
+- *Примітка:* деталі ручного запуску Skill і висновок автор дописує перед захистом.
 
 ---
 
 ### 3. Nerty677 (`@Nerty677`), Frontend Developer
 
-- **Персональний Skill:** буде додано в окремому PR (очікується на захист).
+- **Персональний Skill:** [workout-catalog-checker](.claude/skills/workout-catalog-checker/SKILL.md)
+- **MCP-сервер:** [`gym_api`](mcp/gym_api/server.js): `find_workouts(max_minutes, level)`, `workout_details(workout_id)`. Імпортує той самий `app/data.js`, що й сайт.
+- **Тест сервера:** [mcp/reports/gym_api.md](mcp/reports/gym_api.md), 8 з 8 викликів.
+- *Примітка:* деталі ручного запуску і висновок автор дописує перед захистом.
+
+---
+
+### Спільне: три MCP-сервери разом
+
+- **Підключення:** [`.mcp.json`](.mcp.json), інструкція [mcp/README.md](mcp/README.md).
+- **Агент виконав задачу через три сервери:** [mcp/reports/agent/zapusk-agenta.md](mcp/reports/agent/zapusk-agenta.md), 6 викликів, без вигаданих даних.
+- **Порівняння із сайтом:** [mcp/reports/spilnyi-stsenarii.md](mcp/reports/spilnyi-stsenarii.md), 16 з 16 збігів.
