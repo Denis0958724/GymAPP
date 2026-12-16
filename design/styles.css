@@ -1,4 +1,4 @@
-/* GymAPP Design System (#11) and Static Screen Mockups */
+/* GymAPP Design System (#11) and Clickable 8-Screen Prototype (#32, UX-01..UX-12) */
 
 *,
 *::before,
@@ -14,14 +14,14 @@
   --bg-secondary-active: #DFD7C8;
   --bg-green-tint: #E5EFE8;
   --bg-terracotta-tint: #F6E6DF;
-  --bg-skeleton: #DDD6C7;
+  --bg-skeleton: #CFC6B4;
 
   --text-primary: #1B1A17;
   --text-secondary: #48453E;
   --text-on-accent: #F7F4EE;
 
   --border-strong: #2B2924;
-  --border-structural: #C6BEB0;
+  --border-structural: #B5AE9E;
 
   --accent-green: #1D5A38;
   --accent-green-active: #144228;
@@ -37,7 +37,7 @@ html {
   color: var(--text-primary);
   font-family: 'Atkinson Hyperlegible Next', 'PT Sans', system-ui, sans-serif;
   font-size: 19px;
-  line-height: 1.5;
+  line-height: 1.48;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
@@ -49,7 +49,9 @@ body {
   color: var(--text-primary);
   font-family: 'Atkinson Hyperlegible Next', 'PT Sans', system-ui, sans-serif;
   font-size: 19px;
-  line-height: 1.5;
+  line-height: 1.48;
+  display: flex;
+  flex-direction: column;
 }
 
 h1,
@@ -76,7 +78,6 @@ button {
   color: inherit;
 }
 
-/* Global touch and keyboard focus feedback without relying on hover */
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid var(--text-primary);
@@ -91,7 +92,7 @@ button:focus-visible {
 }
 
 .review-topbar-inner {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -113,7 +114,7 @@ button:focus-visible {
 }
 
 .review-milestone {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--accent-green);
   background-color: var(--bg-green-tint);
@@ -163,34 +164,35 @@ button:focus-visible {
 
 /* Main Presentation Canvas */
 .studio-page {
-  max-width: 860px;
+  width: 100%;
+  max-width: 880px;
   margin: 0 auto;
-  padding: 28px 16px 48px;
+  padding: 24px 16px 48px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 28px;
 }
 
 .studio-intro {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .studio-eyebrow {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--accent-green);
 }
 
 .studio-title {
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1.2;
   font-weight: 700;
   color: var(--text-primary);
@@ -228,7 +230,7 @@ button:focus-visible {
 
 .companion-heading {
   font-size: 28px;
-  line-height: 1.25;
+  line-height: 1.22;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -250,7 +252,7 @@ button:focus-visible {
 /* Mobile Artboard Frame */
 .phone-frame {
   width: 100%;
-  max-width: 412px;
+  max-width: 390px;
   background-color: var(--bg-screen);
   color: var(--text-primary);
   border: 2px solid var(--border-strong);
@@ -282,20 +284,20 @@ button:focus-visible {
 }
 
 .phone-screen-body {
-  padding: 20px 18px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-/* Persistent App Header */
-.app-header {
-  background-color: var(--bg-card);
-  border-bottom: 2px solid var(--border-structural);
-  padding: 18px;
+  padding: 14px 14px 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Persistent Compact App Header (UX-01: fits on 1 utility row even at 375px) */
+.app-header {
+  background-color: var(--bg-card);
+  border-bottom: 2px solid var(--border-structural);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .brand-row {
@@ -303,18 +305,18 @@ button:focus-visible {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px 12px;
+  gap: 4px 12px;
 }
 
 .brand-name {
   font-size: 28px;
-  line-height: 1.15;
+  line-height: 1.1;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .brand-subtitle {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text-secondary);
 }
@@ -327,8 +329,8 @@ button:focus-visible {
 
 /* Custom Thick-Stroke Icons */
 .icon {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
   stroke: currentColor;
   stroke-width: 2.5;
@@ -342,23 +344,24 @@ button:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   min-width: 56px;
   min-height: 56px;
-  padding: 12px 18px;
+  padding: 10px 14px;
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
   font-size: 20px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
 }
 
 .btn--compact {
-  font-size: 18px;
-  padding: 10px 12px;
+  font-size: 17px;
+  padding: 8px 8px;
+  gap: 6px;
 }
 
 .btn-full {
@@ -401,6 +404,19 @@ button:focus-visible {
   transform: translateY(1px);
 }
 
+.btn-quiet {
+  background-color: var(--bg-card);
+  border-color: var(--border-structural);
+  color: var(--text-secondary);
+  font-size: 18px;
+  min-height: 56px;
+}
+
+.btn-quiet:active {
+  background-color: var(--bg-secondary);
+  transform: translateY(1px);
+}
+
 .btn-card {
   background-color: var(--bg-card);
   border-color: var(--border-strong);
@@ -421,43 +437,43 @@ button:focus-visible {
 }
 
 .step-counter {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--text-primary);
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-structural);
   border-radius: var(--radius-uniform);
-  padding: 12px 16px;
+  padding: 10px 14px;
   min-height: 56px;
   display: inline-flex;
   align-items: center;
 }
 
-/* Typography Helpers */
+/* Typography Helpers (UX-08: all mobile screen labels >= 17px) */
 .eyebrow {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--accent-green);
 }
 
 .screen-title {
-  font-size: 30px;
-  line-height: 1.2;
+  font-size: 28px;
+  line-height: 1.18;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .section-title {
-  font-size: 24px;
-  line-height: 1.25;
+  font-size: 23px;
+  line-height: 1.24;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .card-title {
-  font-size: 21px;
+  font-size: 20px;
   line-height: 1.25;
   font-weight: 700;
   color: var(--text-primary);
@@ -465,11 +481,11 @@ button:focus-visible {
 
 .body-copy {
   font-size: 19px;
-  line-height: 1.5;
+  line-height: 1.46;
   color: var(--text-secondary);
 }
 
-/* Screen 1: Hero Plan Card */
+/* Screen 1 & 2: Hero Plan Card (UX-01: visible CTA without scroll at 375x667) */
 .plan-card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
@@ -482,29 +498,29 @@ button:focus-visible {
 .plan-band {
   background-color: var(--bg-green-tint);
   border-bottom: 2px solid var(--border-structural);
-  padding: 12px 18px;
+  padding: 10px 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .plan-card-body {
-  padding: 20px 18px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .plan-meta-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 8px 12px;
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-structural);
   border-radius: var(--radius-uniform);
-  padding: 14px;
+  padding: 10px 12px;
 }
 
 .meta-cell {
@@ -514,7 +530,7 @@ button:focus-visible {
 }
 
 .meta-label {
-  font-size: 16px;
+  font-size: 17px;
   color: var(--text-secondary);
 }
 
@@ -527,18 +543,25 @@ button:focus-visible {
 .progress-summary {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.progress-caption-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 10px;
 }
 
 .progress-caption {
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--accent-green);
 }
 
 .progress-track {
   width: 100%;
-  height: 18px;
+  height: 16px;
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
@@ -550,17 +573,21 @@ button:focus-visible {
   background-color: var(--accent-green);
 }
 
-/* Badges (10px radius, never pill) */
+.plan-cta-wrap {
+  margin-top: 4px;
+}
+
+/* Badges (10px radius, >=17px text, distinct UX-09 seated vs chair-only) */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
+  gap: 6px;
+  padding: 5px 10px;
   border: 2px solid var(--border-structural);
   border-radius: var(--radius-uniform);
   background-color: var(--bg-secondary);
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -569,6 +596,18 @@ button:focus-visible {
   background-color: var(--bg-green-tint);
   border-color: var(--accent-green);
   color: var(--accent-green);
+}
+
+.badge--chair-only {
+  background-color: var(--bg-terracotta-tint);
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta-active);
+}
+
+.badge--recommended {
+  background-color: var(--accent-green);
+  border-color: var(--accent-green);
+  color: var(--text-on-accent);
 }
 
 .badge--done {
@@ -583,7 +622,7 @@ button:focus-visible {
   color: var(--accent-terracotta);
 }
 
-/* Exercise List on Home Screen */
+/* Exercise List */
 .section-block {
   display: flex;
   flex-direction: column;
@@ -600,9 +639,9 @@ button:focus-visible {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 16px;
+  padding: 14px;
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: flex-start;
 }
 
@@ -637,7 +676,7 @@ button:focus-visible {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .exercise-meta-row {
@@ -645,7 +684,7 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .exercise-duration {
@@ -654,12 +693,12 @@ button:focus-visible {
   color: var(--text-primary);
 }
 
-/* Loading Skeleton State */
+/* Loading Skeleton State (UX-12: higher contrast #CFC6B4 + 2px border) */
 .loading-banner {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -667,9 +706,9 @@ button:focus-visible {
 
 .skeleton-card {
   background-color: var(--bg-card);
-  border: 2px solid var(--border-structural);
+  border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -679,6 +718,7 @@ button:focus-visible {
   height: 18px;
   width: 100%;
   background-color: var(--bg-skeleton);
+  border: 2px solid var(--border-structural);
   border-radius: var(--radius-uniform);
 }
 
@@ -704,7 +744,7 @@ button:focus-visible {
   background-color: var(--bg-terracotta-tint);
   border: 2px solid var(--accent-terracotta);
   border-radius: var(--radius-uniform);
-  padding: 20px 18px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -723,41 +763,67 @@ button:focus-visible {
   gap: 16px;
 }
 
-/* Screen 2: Filter Bar and Program Cards */
+/* Screen 3: Filter Section and Program Cards (UX-07, UX-11) */
+.filter-group {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-structural);
+  border-radius: var(--radius-uniform);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
 .filter-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
+.filter-result {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-green);
+}
+
 .program-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .program-card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
+.program-card--recommended {
+  border-color: var(--accent-green);
+}
+
 .program-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Accessibility and Help Companion Cards (#7, #8) */
+/* Accessibility and Help Screens (#7, #8) */
 .setting-card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -789,7 +855,7 @@ button:focus-visible {
   background-color: var(--bg-green-tint);
   border: 2px solid var(--accent-green);
   border-radius: var(--radius-uniform);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -802,31 +868,31 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* Screen 3: Workout Card, Illustration, Timer, Pause, Confirm */
+/* Screen 4-7: Workout Card, Timer, Skip Notice, Exit Dialog, Complete */
 .workout-card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 20px 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .illustration-box {
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-structural);
   border-radius: var(--radius-uniform);
-  padding: 14px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .exercise-illustration {
   width: 100%;
-  max-width: 240px;
+  max-width: 220px;
   height: auto;
   display: block;
 }
@@ -842,11 +908,11 @@ button:focus-visible {
   background-color: var(--bg-secondary);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .timer-box--paused {
@@ -879,22 +945,52 @@ button:focus-visible {
   color: var(--text-primary);
 }
 
+.timer-meaning {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.progress-row-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
 .workout-controls {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.controls-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* UX-02: Quiet exit zone visually separated from Skip and Pause */
+.exit-zone {
+  border-top: 2px solid var(--border-structural);
+  padding-top: 16px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
-/* Exit Confirmation Dialog Mockup (#9) */
+.undo-banner {
+  background-color: var(--bg-green-tint);
+  border: 2px solid var(--accent-green);
+  border-radius: var(--radius-uniform);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Exit Confirmation Dialog Screen (#6, UX-03) */
 .confirm-overlay-mockup {
   position: relative;
-  min-height: 520px;
+  min-height: 460px;
   background-color: var(--bg-secondary);
 }
 
@@ -902,7 +998,7 @@ button:focus-visible {
   position: absolute;
   inset: 0;
   background-color: var(--overlay-dim);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -913,7 +1009,7 @@ button:focus-visible {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 22px 18px;
+  padding: 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -925,10 +1021,31 @@ button:focus-visible {
   gap: 16px;
 }
 
+/* Complete Screen (#7, UX-10) */
+.complete-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--accent-green);
+  border-radius: var(--radius-uniform);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.complete-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  background-color: var(--bg-green-tint);
+  border: 2px solid var(--accent-green);
+  border-radius: var(--radius-uniform);
+  padding: 14px;
+}
+
 /* Footer with Verbatim Disclaimer & Privacy Link */
 .app-footer {
   margin-top: 4px;
-  padding-top: 20px;
+  padding-top: 16px;
   border-top: 2px solid var(--border-structural);
   display: flex;
   flex-direction: column;
@@ -956,7 +1073,7 @@ button:focus-visible {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1010,7 +1127,7 @@ button:focus-visible {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -1029,14 +1146,20 @@ button:focus-visible {
   border-bottom: 0;
 }
 
+.controls-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
 .privacy-section-card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-uniform);
-  padding: 24px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .privacy-block {
@@ -1049,7 +1172,8 @@ button:focus-visible {
 @media (max-width: 820px) {
   .companion-grid,
   .hub-grid,
-  .swatch-grid {
+  .swatch-grid,
+  .controls-pair {
     grid-template-columns: 1fr;
   }
 }
@@ -1058,17 +1182,48 @@ button:focus-visible {
   .review-nav {
     grid-template-columns: 1fr;
   }
-
-  .studio-page {
-    padding: 20px 12px 36px;
-  }
 }
 
-@media (max-width: 400px) {
-  .utility-row,
-  .filter-row,
-  .choice-pair,
-  .controls-pair {
-    grid-template-columns: 1fr;
+/* True 375x667 phone viewport mode: place the interactive phone artboard first at y=0 */
+@media (max-width: 440px) {
+  body.screen-page {
+    background-color: var(--bg-screen);
+  }
+
+  body.screen-page .studio-page {
+    order: 1;
+    padding: 0;
+    gap: 24px;
+  }
+
+  body.screen-page .review-topbar {
+    order: 2;
+    border-top: 2px solid var(--border-strong);
+    border-bottom: 0;
+  }
+
+  body.screen-page .artboard-stage {
+    order: 1;
+    gap: 0;
+  }
+
+  body.screen-page .artboard-label {
+    display: none;
+  }
+
+  body.screen-page .phone-frame {
+    max-width: 100%;
+    border: 0;
+    border-radius: 0;
+  }
+
+  body.screen-page .studio-intro {
+    order: 2;
+    margin: 0 14px;
+  }
+
+  body.screen-page .companion-section {
+    order: 3;
+    padding: 0 14px 28px;
   }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GymAPP, Огляд макетів і дизайн-система (#11)</title>
+  <title>GymAPP, Прототип Зустрічі 2 і дизайн-система (#11, #32)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
@@ -13,25 +13,25 @@
   <header class="review-topbar">
     <div class="review-topbar-inner">
       <div class="review-meta">
-        <span class="review-brand">GymAPP, макети дизайну</span>
-        <span class="review-milestone">Віха 1: Дизайн-система і 3 екрани</span>
+        <span class="review-brand">GymAPP, клікабельний прототип</span>
+        <span class="review-milestone">Зустріч 2: 8 екранів і фікси UX-аудиту</span>
       </div>
-      <nav class="review-nav" aria-label="Навігація по макетах">
+      <nav class="review-nav" aria-label="Навігація по прототипу">
         <a class="review-nav-link is-current" href="index.html" aria-current="page">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="14" x2="13" y2="14"></line></svg>
           <span>Огляд і дизайн-система</span>
         </a>
         <a class="review-nav-link" href="screen-1-home.html">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
-          <span>Екран 1: Головна</span>
+          <span>1. Головна</span>
         </a>
-        <a class="review-nav-link" href="screen-2-exercises.html">
+        <a class="review-nav-link" href="screen-3-exercises.html">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="7" x2="20" y2="7"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="17" x2="20" y2="17"></line><rect x="4" y="5" width="3" height="3"></rect><rect x="4" y="10.5" width="3" height="3"></rect><rect x="4" y="16" width="3" height="3"></rect></svg>
-          <span>Екран 2: Підбір вправ</span>
+          <span>3. Підбір вправ</span>
         </a>
-        <a class="review-nav-link" href="screen-3-workout.html">
+        <a class="review-nav-link" href="screen-4-workout.html">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 15 15"></polyline><line x1="9" y1="2" x2="15" y2="2"></line></svg>
-          <span>Екран 3: Режим тренування</span>
+          <span>4. Тренування</span>
         </a>
       </nav>
     </div>
@@ -39,19 +39,23 @@
 
   <main class="studio-page">
     <section class="studio-intro" aria-labelledby="hub-title">
-      <p class="studio-eyebrow">Пакет для перевірки тімлідом і розробки MVP</p>
-      <h1 class="studio-title" id="hub-title">GymAPP: три окремі екрани і дизайн-система</h1>
-      <p class="studio-desc">Кожен екран приймального сценарію винесено в окремий чистий файл HTML і CSS. Усі макети перевірені для користувачів 60+ без досвіду роботи зі смартфоном.</p>
+      <p class="studio-eyebrow">Задачі #32 та #17–#28</p>
+      <h1 class="studio-title" id="hub-title">GymAPP: клікабельний прототип для Зустрічі 2</h1>
+      <p class="studio-desc">Усі 8 екранів зв'язані переходами від початку до кінця. Внесено виправлення P1, P2 та P3 за результатами UX-аудиту, включно з першим екраном на 375x667 без прокручування, єдиним правилом виходу з тренування та екраном завершення.</p>
+      <a class="btn btn-primary btn-full" href="screen-1-home.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span>Пройти клікабельний сценарій з початку</span>
+      </a>
     </section>
 
     <section class="section-block" aria-labelledby="screens-hub-title">
-      <h2 class="companion-heading" id="screens-hub-title">Окремі екрани для перевірки</h2>
+      <h2 class="companion-heading" id="screens-hub-title">Усі 8 екранів і налаштування тексту</h2>
       <div class="hub-grid">
         <article class="hub-card">
           <div class="section-block">
-            <span class="eyebrow">Задача #1, #9, #10</span>
-            <h3 class="section-title">Екран 1: Головна з планом</h3>
-            <p class="body-copy">План дня, велика кнопка «Почати тренування», список із 4 вправ, стан завантаження зі скелетонами та стан помилки.</p>
+            <span class="eyebrow">Екран 1 (#1, #17, #28)</span>
+            <h3 class="section-title">Головна (новий користувач)</h3>
+            <p class="body-copy">Виконано 0 з 4 вправ. На ширині 375x667 кнопку «Почати тренування» видно без прокручування. Нижче показані скелетони завантаження і помилка.</p>
           </div>
           <a class="btn btn-primary btn-full" href="screen-1-home.html">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M6 10v10h12V10"></path></svg>
@@ -61,38 +65,92 @@
 
         <article class="hub-card">
           <div class="section-block">
-            <span class="eyebrow">Задача #2, #7, #8</span>
-            <h3 class="section-title">Екран 2: Підбір вправ</h3>
-            <p class="body-copy">Список готових комплексів з фільтром «Тільки сидячи», налаштування доступності та екран допомоги з телефоном тренера.</p>
+            <span class="eyebrow">Екран 2 (#22)</span>
+            <h3 class="section-title">Головна з прогресом</h3>
+            <p class="body-copy">Виконано 1 з 4 вправ. Замість «Почати» відображається кнопка «Продовжити тренування», щоб користувач не боявся втратити прогрес.</p>
           </div>
-          <a class="btn btn-primary btn-full" href="screen-2-exercises.html">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="7" x2="20" y2="7"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="17" x2="20" y2="17"></line><rect x="4" y="5" width="3" height="3"></rect><rect x="4" y="10.5" width="3" height="3"></rect><rect x="4" y="16" width="3" height="3"></rect></svg>
+          <a class="btn btn-primary btn-full" href="screen-2-home-progress.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
             <span>Відкрити Екран 2</span>
           </a>
         </article>
 
         <article class="hub-card">
           <div class="section-block">
-            <span class="eyebrow">Задача #3, #9</span>
-            <h3 class="section-title">Екран 3: Режим тренування</h3>
-            <p class="body-copy">Ілюстрація сидячи на стільці, таймер зворотного відліку, пауза, пропуск вправи та діалог підтвердження виходу.</p>
+            <span class="eyebrow">Екран 3 (#2, #23, #25, #27)</span>
+            <h3 class="section-title">Підбір вправ</h3>
+            <p class="body-copy">Фільтр із підписом «Показати:» та результатом, бейдж «Рекомендуємо сьогодні» на головному комплексі та позначка «Лише на стільці».</p>
           </div>
-          <a class="btn btn-primary btn-full" href="screen-3-workout.html">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 15 15"></polyline><line x1="9" y1="2" x2="15" y2="2"></line></svg>
+          <a class="btn btn-primary btn-full" href="screen-3-exercises.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="7" x2="20" y2="7"></line><line x1="9" y1="12" x2="20" y2="12"></line><line x1="9" y1="17" x2="20" y2="17"></line><rect x="4" y="5" width="3" height="3"></rect><rect x="4" y="10.5" width="3" height="3"></rect><rect x="4" y="16" width="3" height="3"></rect></svg>
             <span>Відкрити Екран 3</span>
           </a>
         </article>
 
         <article class="hub-card">
           <div class="section-block">
-            <span class="eyebrow">Задача #11</span>
-            <h3 class="section-title">Дизайн-система GymAPP</h3>
-            <p class="body-copy">Тепла світла палітра без чисто білого фону, обводки 2px замість тіней, радіус 10px, великі сенсорні кнопки від 56px.</p>
+            <span class="eyebrow">Екран 4 (#3, #18, #21, #33)</span>
+            <h3 class="section-title">Режим тренування</h3>
+            <p class="body-copy">«Вправа 2 з 4», таймер з поясненням «Залишилось 1 хв 35 с», розділені «Пауза», «Пропустити вправу» (зі скасуванням 10 с) та «Завершити тренування».</p>
           </div>
-          <a class="btn btn-secondary btn-full" href="#design-system">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="14" x2="13" y2="14"></line></svg>
-            <span>Переглянути параметри</span>
+          <a class="btn btn-primary btn-full" href="screen-4-workout.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><polyline points="12 9 12 13 15 15"></polyline><line x1="9" y1="2" x2="15" y2="2"></line></svg>
+            <span>Відкрити Екран 4</span>
           </a>
+        </article>
+
+        <article class="hub-card">
+          <div class="section-block">
+            <span class="eyebrow">Екран 5 (#3, #19, #33)</span>
+            <h3 class="section-title">Пауза</h3>
+            <p class="body-copy">Таймер зупинено і збережено. Велика кнопка «Продовжити» повертає до вправи, а «Вийти на головну» веде через підтвердження.</p>
+          </div>
+          <a class="btn btn-primary btn-full" href="screen-5-pause.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="9" y1="5" x2="9" y2="19"></line><line x1="15" y1="5" x2="15" y2="19"></line></svg>
+            <span>Відкрити Екран 5</span>
+          </a>
+        </article>
+
+        <article class="hub-card">
+          <div class="section-block">
+            <span class="eyebrow">Екран 6 (#9, #19, #33)</span>
+            <h3 class="section-title">Діалог виходу</h3>
+            <p class="body-copy">Єдине правило виходу з тренування: «Вийти з тренування? Прогрес збережено» з вибором «Ні, продовжити» або «Так, вийти».</p>
+          </div>
+          <a class="btn btn-primary btn-full" href="screen-6-exit-confirm.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+            <span>Відкрити Екран 6</span>
+          </a>
+        </article>
+
+        <article class="hub-card">
+          <div class="section-block">
+            <span class="eyebrow">Екран 7 (#26, #33)</span>
+            <h3 class="section-title">Тренування завершено</h3>
+            <p class="body-copy">Спокійне завершення комплексу: підсумок «4 з 4 вправ, 8 хвилин», похвала і дві кнопки «На головну» та «Подзвонити тренеру».</p>
+          </div>
+          <a class="btn btn-primary btn-full" href="screen-7-complete.html">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>
+            <span>Відкрити Екран 7</span>
+          </a>
+        </article>
+
+        <article class="hub-card">
+          <div class="section-block">
+            <span class="eyebrow">Екран 8 (#8, #20, #25)</span>
+            <h3 class="section-title">Допомога і більший текст</h3>
+            <p class="body-copy">4 прості кроки підказок (включно з «Лише на стільці» і «Більший текст»), безкоштовний номер тренера, а також окремий екран налаштувань тексту.</p>
+          </div>
+          <div class="workout-controls">
+            <a class="btn btn-primary btn-full" href="screen-8-help.html">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"></path><line x1="12" y1="17.5" x2="12.01" y2="17.5"></line></svg>
+              <span>Відкрити Екран 8</span>
+            </a>
+            <a class="btn btn-secondary btn-full" href="screen-accessibility.html">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"></path><path d="M9 7v11"></path><path d="M14 12h6"></path><path d="M17 12v6"></path></svg>
+              <span>Екран «Більший текст»</span>
+            </a>
+          </div>
         </article>
       </div>
     </section>
@@ -105,7 +163,7 @@
           <div class="swatch-sample" style="background-color: #F7F4EE; color: #1B1A17;">Основний текст на фоні</div>
           <div class="swatch-info">
             <span class="swatch-hex">#F7F4EE / #1B1A17</span>
-            <span class="swatch-role">Теплий паперовий фон і темний текст, контраст понад 15:1 (AAA).</span>
+            <span class="swatch-role">Теплий паперовий фон і темний текст, контраст 15.85:1 (AAA).</span>
           </div>
         </div>
 
@@ -113,7 +171,7 @@
           <div class="swatch-sample" style="background-color: #FBF9F4; color: #48453E;">Поверхня карток</div>
           <div class="swatch-info">
             <span class="swatch-hex">#FBF9F4 / #48453E</span>
-            <span class="swatch-role">Поверхня карток з обводкою 2px і другорядним текстом (понад 8.4:1).</span>
+            <span class="swatch-role">Поверхня карток з обводкою 2px і другорядним текстом (8.71:1).</span>
           </div>
         </div>
 
@@ -121,15 +179,15 @@
           <div class="swatch-sample" style="background-color: #1D5A38; color: #F7F4EE;">Головна дія</div>
           <div class="swatch-info">
             <span class="swatch-hex">#1D5A38 (натискання #144228)</span>
-            <span class="swatch-role">Глибокий зелений акцент для запуску і продовження тренування (AAA 7.6:1).</span>
+            <span class="swatch-role">Глибокий зелений акцент для запуску і продовження тренування (AAA 7.44:1).</span>
           </div>
         </div>
 
         <div class="swatch-card">
-          <div class="swatch-sample" style="background-color: #9C3D20; color: #F7F4EE;">Пауза та завершення</div>
+          <div class="swatch-sample" style="background-color: #9C3D20; color: #F7F4EE;">Пауза та попередження</div>
           <div class="swatch-info">
             <span class="swatch-hex">#9C3D20 (натискання #7A2E17)</span>
-            <span class="swatch-role">Спокійна теракота для паузи, виходу і попереджень (AA+ 6.1:1).</span>
+            <span class="swatch-role">Спокійна теракота для паузи, виходу і позначки «Лише на стільці» (6.17:1).</span>
           </div>
         </div>
       </div>
@@ -137,7 +195,7 @@
       <div class="spec-card">
         <div class="spec-row">
           <h3 class="card-title">Шрифти та типографіка</h3>
-          <p class="body-copy">Atkinson Hyperlegible Next та PT Sans з повною підтримкою української кирилиці. Основний текст 19px (у збільшеному режимі 22px), заголовки від 30px, таймер 64px з фіксованою шириною цифр.</p>
+          <p class="body-copy">Atkinson Hyperlegible Next та PT Sans з повною підтримкою української кирилиці. Основний текст 19px, підписи та бейджі від 17px, заголовки від 28px, таймер 64px із фіксованою шириною цифр.</p>
         </div>
 
         <div class="spec-row">
