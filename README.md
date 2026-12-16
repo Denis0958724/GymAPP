@@ -13,6 +13,7 @@ GymAPP — платформа домашніх тренувань для люд�
 
 ## Де що лежить
 
+- [**Робочий застосунок**](app/README.md): https://denis0958724.github.io/GymAPP/app/
 - [Дошка задач](https://github.com/users/Denis0958724/projects/2) і [віхи](https://github.com/Denis0958724/GymAPP/milestones)
 - [Проєкт, команда і дослідження ринку](docs/proekt-komanda-doslidzhennia.md) (є також [версія для Word](docs/proekt-komanda-doslidzhennia.docx))
 - [Промпт для дизайну](docs/design-prompt.md)
