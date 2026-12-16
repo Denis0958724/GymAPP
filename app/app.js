@@ -4,7 +4,8 @@ import {
   formatTimerDigits,
   formatRemainingText,
   formatDurationLabel,
-  formatMinutesText
+  formatMinutesText,
+  pluralUk
 } from './timer.js';
 
 const STORAGE_KEY = 'gymapp:v1';
@@ -308,7 +309,7 @@ function renderExercises() {
 
   const count = visibleWorkouts.length;
   dom.exercisesFilterResult.textContent =
-    count === 1 ? 'Знайдено 1 комплекс' : `Знайдено ${count} комплекси`;
+    `Знайдено ${pluralUk(count, ['комплекс', 'комплекси', 'комплексів'])}`;
 
   dom.exercisesList.innerHTML = '';
   visibleWorkouts.forEach((workout) => {
@@ -327,7 +328,7 @@ function renderExercises() {
       <p class="body-copy">${workout.description}</p>
       <div class="program-badges">
         <span class="badge">${formatMinutesText(workout.durationMinutes)}</span>
-        <span class="badge">${workout.exercises.length} ${workout.exercises.length === 5 ? 'вправ' : 'вправи'}</span>
+        <span class="badge">${pluralUk(workout.exercises.length, ['вправа', 'вправи', 'вправ'])}</span>
         <span class="badge">${workout.pace} темп</span>
         <span class="badge" data-level="${workout.level}">Рівень: ${workout.levelLabel}</span>
       </div>

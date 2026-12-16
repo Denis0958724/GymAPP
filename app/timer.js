@@ -39,6 +39,15 @@ export function formatDurationLabel(seconds) {
   return `${secs} с`;
 }
 
+// Українська множина: pluralUk(5, ['вправа', 'вправи', 'вправ']) → '5 вправ'.
+export function pluralUk(n, [one, few, many]) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} ${one}`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} ${few}`;
+  return `${n} ${many}`;
+}
+
 export function formatMinutesText(minutes) {
   const n = Math.max(1, Math.round(minutes));
   const mod10 = n % 10;
