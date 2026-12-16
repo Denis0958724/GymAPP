@@ -6,6 +6,8 @@ export const WORKOUTS = [
     description: 'Плавні рухи для шиї, плечей і рук у зручному для вас темпі.',
     durationMinutes: 8,
     pace: 'Спокійний',
+    level: 'beginner',
+    levelLabel: 'Початковий',
     format: 'Вдома',
     recommended: true,
     chairMode: 'seated',
@@ -64,6 +66,8 @@ export const WORKOUTS = [
     description: 'Усі рухи виконуються сидячи на стійкому стільці без навантаження на коліна.',
     durationMinutes: 10,
     pace: 'Дуже легкий',
+    level: 'beginner',
+    levelLabel: 'Початковий',
     format: 'Вдома',
     recommended: false,
     chairMode: 'chair-only',
@@ -122,6 +126,8 @@ export const WORKOUTS = [
     description: "Поступове розслаблення м'язів спини та плечового поясу після сну або прогулянки.",
     durationMinutes: 12,
     pace: 'Помірний',
+    level: 'intermediate',
+    levelLabel: 'Середній',
     format: 'Вдома',
     recommended: false,
     chairMode: 'seated',
@@ -183,8 +189,73 @@ export const WORKOUTS = [
         illustrationCaption: 'Спокійне завершення розтяжки сидячи'
       }
     ]
+  },
+  {
+    id: 'quick-five',
+    title: 'Швидка розминка на 5 хвилин',
+    shortTitle: 'Розминка 5 хвилин',
+    description: 'Чотири короткі вправи сидячи, коли часу мало: шия, плечі, руки й ноги.',
+    durationMinutes: 5,
+    pace: 'Дуже легкий',
+    level: 'beginner',
+    levelLabel: 'Початковий',
+    format: 'Вдома',
+    recommended: false,
+    chairMode: 'seated',
+    chairLabel: 'Можна сидячи',
+    exercises: [
+      {
+        id: 'quick-neck',
+        title: 'Повільні повороти голови',
+        shortDescription: 'Кілька спокійних поворотів голови праворуч і ліворуч.',
+        instruction: 'Сядьте рівно, опустіть плечі. Повільно поверніть голову праворуч, потім ліворуч. Не поспішайте і дихайте спокійно.',
+        durationSec: 75,
+        chairMode: 'seated',
+        chairLabel: 'Можна сидячи',
+        illustrationType: 'neck',
+        illustrationCaption: 'Плавні повороти голови сидячи'
+      },
+      {
+        id: 'quick-shoulders',
+        title: 'Кола плечима',
+        shortDescription: 'М’які кола плечима назад, щоб зняти скутість.',
+        instruction: 'Руки вільно вздовж тіла. Повільно описуйте плечима кола назад. Якщо незручно, просто підніміть і опустіть плечі.',
+        durationSec: 75,
+        chairMode: 'seated',
+        chairLabel: 'Можна сидячи',
+        illustrationType: 'shoulders',
+        illustrationCaption: 'Кола плечима сидячи на стільці'
+      },
+      {
+        id: 'quick-arms',
+        title: 'Руки вперед на вдиху',
+        shortDescription: 'Плавно підніміть руки перед собою і опустіть.',
+        instruction: 'На вдиху підніміть руки перед собою до зручної висоти. На видиху повільно опустіть. Не піднімайте вище, ніж комфортно.',
+        durationSec: 75,
+        chairMode: 'seated',
+        chairLabel: 'Можна сидячи',
+        illustrationType: 'arms',
+        illustrationCaption: 'Руки перед собою на комфортній висоті'
+      },
+      {
+        id: 'quick-knees',
+        title: 'Коліна по черзі',
+        shortDescription: 'Легке почергове піднімання колін сидячи.',
+        instruction: 'Тримайтеся руками за край стійкого стільця. По черзі трохи підніміть праве і ліве коліно та м’яко поставте стопу.',
+        durationSec: 75,
+        chairMode: 'chair-only',
+        chairLabel: 'Лише на стільці',
+        illustrationType: 'knees',
+        illustrationCaption: 'Виконуйте лише сидячи на стійкому стільці'
+      }
+    ]
   }
 ];
+
+export const LEVELS = {
+  beginner: 'Початковий',
+  intermediate: 'Середній'
+};
 
 export const DEFAULT_WORKOUT_ID = 'morning-joints';
 

@@ -14,6 +14,8 @@ GymAPP — платформа домашніх тренувань для люд�
 ## Де що лежить
 
 - [**Робочий застосунок**](app/README.md): https://denis0958724.github.io/GymAPP/app/
+- [**MCP-сервери команди**](mcp/README.md): `gym_product` (PM), `gym_design` (дизайн), `gym_api` (каталог), тести і спільний сценарій
+- Скіли: [ux-clarity-inspector](.claude/skills/ux-clarity-inspector/SKILL.md) (PM), [ui-consistency-checker](.claude/skills/ui-consistency-checker/SKILL.md) (дизайн), [workout-catalog-checker](.claude/skills/workout-catalog-checker/SKILL.md) (фронтенд), журнал [AI_LOG.md](AI_LOG.md)
 - [Дошка задач](https://github.com/users/Denis0958724/projects/2) і [віхи](https://github.com/Denis0958724/GymAPP/milestones)
 - [Проєкт, команда і дослідження ринку](docs/proekt-komanda-doslidzhennia.md) (є також [версія для Word](docs/proekt-komanda-doslidzhennia.docx))
 - [Промпт для дизайну](docs/design-prompt.md)

@@ -1,0 +1,1423 @@
+{
+  "run_at": "2026-12-16T17:03:45.572Z",
+  "node": "v22.23.5",
+  "servers": {
+    "gym_product": {
+      "tools": [
+        {
+          "name": "get_senior_requirements",
+          "description": "Повертає пріоритетні вимоги, обмеження, критерії доступності, критерії успіху і персони GymAPP. Дані щоразу читаються з актуального документа docs/proekt-komanda-doslidzhennia.md з номерами рядків джерел. Аргументів немає.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "get_workout_flow",
+          "description": "Повертає кроки запуску тренування для цілі, дозволену кількість дій до старту і критерії успіху. Цілі беруться з docs/vymohy/stsenarii-zapusku.md: home (вдома з головної), chair (лише на стільці), short (коротке, коли мало часу), resume (продовжити перерване). Невідома ціль повертає помилку зі списком доступних цілей.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "goal": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40,
+                "description": "Ідентифікатор цілі латиницею: home, chair, short або resume."
+              }
+            },
+            "required": [
+              "goal"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "results": [
+        {
+          "name": "Вимоги для 60+ з документа",
+          "kind": "успішний",
+          "tool": "get_senior_requirements",
+          "args": {},
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "8 пріоритетних вимог з «Обов'язково в демо»",
+              "passed": true
+            },
+            {
+              "label": "є критерій «Розмір кнопок»",
+              "passed": true
+            },
+            {
+              "label": "4 критерії успіху",
+              "passed": true
+            },
+            {
+              "label": "3 персони",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "source_files": [
+              "docs/proekt-komanda-doslidzhennia.md"
+            ],
+            "project_goal": "GymAPP має довести, що людина 60+ без досвіду роботи зі смартфоном може сама знайти тренування, запустити його, поставити на паузу і повернутися на головну.",
+            "required_functions": "головна з планом, підбір вправ, режим тренування з таймером, паузою та пропуском, календар, прогрес, профіль, доступність, допомога.",
+            "priority_requirements": [
+              {
+                "rank": 1,
+                "requirement": "Головна: план на сьогодні з 3–5 вправ і одна велика кнопка «Почати»",
+                "why": "KOKU і SilverSneakers: одна зрозуміла перша дія",
+                "board_issue": "Головна з планом"
+              },
+              {
+                "rank": 2,
+                "requirement": "Режим тренування: «Вправа 2 з 5», великий таймер, «Пауза», «Пропустити», «Завершити» з підтвердженням",
+                "why": "Nymbl показує крок; у SilverSneakers скаржаться на таймер",
+                "board_issue": "Режим тренування"
+              },
+              {
+                "rank": 3,
+                "requirement": "Позначка «Можна сидячи» в кожної вправи",
+                "why": "Vivo, Nymbl, SeniorFit: варіант на стільці",
+                "board_issue": "Вибір вправ"
+              },
+              {
+                "rank": 4,
+                "requirement": "Налаштування тексту й контрасту, доступні з будь-якого екрана",
+                "why": "Майже ніхто не заявляє таких налаштувань; є у Дія.Освіти",
+                "board_issue": "Доступність"
+              },
+              {
+                "rank": 5,
+                "requirement": "Кнопка «Допомога» на кожному екрані: що тут робити + контакт тренера клубу",
+                "why": "Людська підтримка рідкісна (лише Vivo, Bold)",
+                "board_issue": "Допомога"
+              },
+              {
+                "rank": 6,
+                "requirement": "Календар: лише «зроблено / не зроблено» по днях, без складного розкладу",
+                "why": "Налаштування розкладу найважче для 60+ (Mehra, 2019)",
+                "board_issue": "Календар"
+              },
+              {
+                "rank": 7,
+                "requirement": "Прогрес: кількість тренувань і серія днів, без калорій і ваги",
+                "why": "Nymbl, KOKU; без медичних обіцянок",
+                "board_issue": "Прогрес"
+              },
+              {
+                "rank": 8,
+                "requirement": "Усе українською, простими словами, без англіцизмів",
+                "why": "Жоден продукт для 60+ цього не робить",
+                "board_issue": "Усі екрани"
+              }
+            ],
+            "constraints": {
+              "users": "дрібний текст погано читається, бувають випадкові натискання, незрозумілі іконки та складні меню лякають. Потреби в людей 60+ різні, тому один розмір шрифту чи один режим не підходить усім.",
+              "main_rule": "будь-яку дію можна скасувати або повторити, а повернутися на головну можна з будь-якого екрана.",
+              "not_in_demo": [
+                "Спливаючі вікна, реклама, банери cookies, реєстрація до першого тренування.",
+                "Живі заняття, спільнота, інтеграції з годинниками, оплата. Це можна згадати в презентації як «наступний етап».",
+                "Будь-які обіцянки на кшталт «зменшить ризик падінь». Факт про 23% з Cochrane можна сказати клієнту усно, але не писати в застосунку."
+              ],
+              "deadline": "16 грудня 2026, 19:20."
+            },
+            "accessibility_criteria": [
+              {
+                "requirement": "Розмір кнопок",
+                "value": "мінімум 44×44 px для головних дій, ніде менше 24×24",
+                "basis": "WCAG 2.2, 2.5.5 і 2.5.8"
+              },
+              {
+                "requirement": "Текст",
+                "value": "великий за замовчуванням, з налаштуванням розміру",
+                "basis": "NN/g, W3C"
+              },
+              {
+                "requirement": "Контраст",
+                "value": "високий, колір не єдиний носій сенсу",
+                "basis": "W3C"
+              },
+              {
+                "requirement": "Помилки",
+                "value": "зрозумілий текст і спосіб виправити, без звинувачень",
+                "basis": "NN/g"
+              },
+              {
+                "requirement": "Небезпечні дії",
+                "value": "підтвердження перед виходом з тренування чи видаленням",
+                "basis": "бриф"
+              },
+              {
+                "requirement": "Пам'ять",
+                "value": "на кожному екрані видно, де я і як повернутися",
+                "basis": "W3C, бриф"
+              },
+              {
+                "requirement": "Тестування",
+                "value": "з реальною людиною 60+",
+                "basis": "W3C, бриф"
+              }
+            ],
+            "success_criteria": [
+              "Приймальний сценарій: новий користувач без підказок знаходить і запускає тренування, ставить його на паузу і повертається на головну.",
+              "ШІ-агент перевіряє цей сценарій на доступність.",
+              "Людина без досвіду проходить сценарій без підказок.",
+              "Контент про вправи лише демонстраційний, без медичних обіцянок."
+            ],
+            "personas": [
+              {
+                "name": "Галина",
+                "age": 67,
+                "summary": "Смартфон подарували діти. Боїться натиснути не те. Хоче 15 хвилин легкої зарядки зранку."
+              },
+              {
+                "name": "Віктор",
+                "age": 72,
+                "summary": "Після операції на коліні лікар порадив рухатися. Погано бачить дрібний текст. Потрібні вправи сидячи."
+              },
+              {
+                "name": "Ольга",
+                "age": 61,
+                "summary": "Ще працює, телефоном користується впевнено. Хоче регулярні тренування і бачити свій прогрес."
+              }
+            ],
+            "sources": [
+              {
+                "section": "Ціль проєкту",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 137
+              },
+              {
+                "section": "Цільова аудиторія 60+",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 158
+              },
+              {
+                "section": "Мінімальні вимоги доступності",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 366
+              },
+              {
+                "section": "Обов'язково в демо",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 386
+              },
+              {
+                "section": "Не робимо в демо",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 399
+              }
+            ]
+          }
+        },
+        {
+          "name": "Зайвий аргумент не ламає інструмент без аргументів",
+          "kind": "граничний",
+          "tool": "get_senior_requirements",
+          "args": {
+            "anything": "x"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "вимоги на місці",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "source_files": [
+              "docs/proekt-komanda-doslidzhennia.md"
+            ],
+            "project_goal": "GymAPP має довести, що людина 60+ без досвіду роботи зі смартфоном може сама знайти тренування, запустити його, поставити на паузу і повернутися на головну.",
+            "required_functions": "головна з планом, підбір вправ, режим тренування з таймером, паузою та пропуском, календар, прогрес, профіль, доступність, допомога.",
+            "priority_requirements": [
+              {
+                "rank": 1,
+                "requirement": "Головна: план на сьогодні з 3–5 вправ і одна велика кнопка «Почати»",
+                "why": "KOKU і SilverSneakers: одна зрозуміла перша дія",
+                "board_issue": "Головна з планом"
+              },
+              {
+                "rank": 2,
+                "requirement": "Режим тренування: «Вправа 2 з 5», великий таймер, «Пауза», «Пропустити», «Завершити» з підтвердженням",
+                "why": "Nymbl показує крок; у SilverSneakers скаржаться на таймер",
+                "board_issue": "Режим тренування"
+              },
+              {
+                "rank": 3,
+                "requirement": "Позначка «Можна сидячи» в кожної вправи",
+                "why": "Vivo, Nymbl, SeniorFit: варіант на стільці",
+                "board_issue": "Вибір вправ"
+              },
+              {
+                "rank": 4,
+                "requirement": "Налаштування тексту й контрасту, доступні з будь-якого екрана",
+                "why": "Майже ніхто не заявляє таких налаштувань; є у Дія.Освіти",
+                "board_issue": "Доступність"
+              },
+              {
+                "rank": 5,
+                "requirement": "Кнопка «Допомога» на кожному екрані: що тут робити + контакт тренера клубу",
+                "why": "Людська підтримка рідкісна (лише Vivo, Bold)",
+                "board_issue": "Допомога"
+              },
+              {
+                "rank": 6,
+                "requirement": "Календар: лише «зроблено / не зроблено» по днях, без складного розкладу",
+                "why": "Налаштування розкладу найважче для 60+ (Mehra, 2019)",
+                "board_issue": "Календар"
+              },
+              {
+                "rank": 7,
+                "requirement": "Прогрес: кількість тренувань і серія днів, без калорій і ваги",
+                "why": "Nymbl, KOKU; без медичних обіцянок",
+                "board_issue": "Прогрес"
+              },
+              {
+                "rank": 8,
+                "requirement": "Усе українською, простими словами, без англіцизмів",
+                "why": "Жоден продукт для 60+ цього не робить",
+                "board_issue": "Усі екрани"
+              }
+            ],
+            "constraints": {
+              "users": "дрібний текст погано читається, бувають випадкові натискання, незрозумілі іконки та складні меню лякають. Потреби в людей 60+ різні, тому один розмір шрифту чи один режим не підходить усім.",
+              "main_rule": "будь-яку дію можна скасувати або повторити, а повернутися на головну можна з будь-якого екрана.",
+              "not_in_demo": [
+                "Спливаючі вікна, реклама, банери cookies, реєстрація до першого тренування.",
+                "Живі заняття, спільнота, інтеграції з годинниками, оплата. Це можна згадати в презентації як «наступний етап».",
+                "Будь-які обіцянки на кшталт «зменшить ризик падінь». Факт про 23% з Cochrane можна сказати клієнту усно, але не писати в застосунку."
+              ],
+              "deadline": "16 грудня 2026, 19:20."
+            },
+            "accessibility_criteria": [
+              {
+                "requirement": "Розмір кнопок",
+                "value": "мінімум 44×44 px для головних дій, ніде менше 24×24",
+                "basis": "WCAG 2.2, 2.5.5 і 2.5.8"
+              },
+              {
+                "requirement": "Текст",
+                "value": "великий за замовчуванням, з налаштуванням розміру",
+                "basis": "NN/g, W3C"
+              },
+              {
+                "requirement": "Контраст",
+                "value": "високий, колір не єдиний носій сенсу",
+                "basis": "W3C"
+              },
+              {
+                "requirement": "Помилки",
+                "value": "зрозумілий текст і спосіб виправити, без звинувачень",
+                "basis": "NN/g"
+              },
+              {
+                "requirement": "Небезпечні дії",
+                "value": "підтвердження перед виходом з тренування чи видаленням",
+                "basis": "бриф"
+              },
+              {
+                "requirement": "Пам'ять",
+                "value": "на кожному екрані видно, де я і як повернутися",
+                "basis": "W3C, бриф"
+              },
+              {
+                "requirement": "Тестування",
+                "value": "з реальною людиною 60+",
+                "basis": "W3C, бриф"
+              }
+            ],
+            "success_criteria": [
+              "Приймальний сценарій: новий користувач без підказок знаходить і запускає тренування, ставить його на паузу і повертається на головну.",
+              "ШІ-агент перевіряє цей сценарій на доступність.",
+              "Людина без досвіду проходить сценарій без підказок.",
+              "Контент про вправи лише демонстраційний, без медичних обіцянок."
+            ],
+            "personas": [
+              {
+                "name": "Галина",
+                "age": 67,
+                "summary": "Смартфон подарували діти. Боїться натиснути не те. Хоче 15 хвилин легкої зарядки зранку."
+              },
+              {
+                "name": "Віктор",
+                "age": 72,
+                "summary": "Після операції на коліні лікар порадив рухатися. Погано бачить дрібний текст. Потрібні вправи сидячи."
+              },
+              {
+                "name": "Ольга",
+                "age": 61,
+                "summary": "Ще працює, телефоном користується впевнено. Хоче регулярні тренування і бачити свій прогрес."
+              }
+            ],
+            "sources": [
+              {
+                "section": "Ціль проєкту",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 137
+              },
+              {
+                "section": "Цільова аудиторія 60+",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 158
+              },
+              {
+                "section": "Мінімальні вимоги доступності",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 366
+              },
+              {
+                "section": "Обов'язково в демо",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 386
+              },
+              {
+                "section": "Не робимо в демо",
+                "file": "docs/proekt-komanda-doslidzhennia.md",
+                "line": 399
+              }
+            ]
+          }
+        },
+        {
+          "name": "Сценарій для goal=\"home\"",
+          "kind": "успішний",
+          "tool": "get_workout_flow",
+          "args": {
+            "goal": "home"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "максимум 1 дія до старту",
+              "passed": true
+            },
+            {
+              "label": "кроки в межах ліміту",
+              "passed": true
+            },
+            {
+              "label": "є крок «Почати тренування»",
+              "passed": true
+            },
+            {
+              "label": "тренування morning-joints",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "goal": "home",
+            "title": "тренування вдома з головної",
+            "persona": "Галина, 67. Новачок у смартфоні, хоче легку зарядку зранку.",
+            "start_from": "головна сторінка, план на сьогодні.",
+            "workout_id": "morning-joints",
+            "max_actions": 1,
+            "steps": [
+              {
+                "step": 1,
+                "text": "Відкрити GymAPP. Головна показує план на сьогодні: «Ранкова розминка для суглобів», 8 хвилин.",
+                "is_action": false
+              },
+              {
+                "step": 2,
+                "text": "Натиснути «Почати тренування».",
+                "is_action": true
+              },
+              {
+                "step": 3,
+                "text": "Відкривається екран тренування «Вправа 1 з 4», таймер іде і показує «Залишилось …».",
+                "is_action": false
+              }
+            ],
+            "actions_in_steps": 1,
+            "within_limit": true,
+            "success_criteria": [
+              "Кнопку «Почати тренування» видно без прокручування на екрані 375×667.",
+              "Після одного натискання таймер іде, а на екрані видно «Пауза».",
+              "«Пауза» зупиняє таймер, «Продовжити» запускає його з того самого місця.",
+              "На головну можна повернутися не більше ніж за 3 дії: «Пауза», «На головну», «Так, вийти».",
+              "Після виходу на головній з'являється «Продовжити тренування», прогрес не губиться."
+            ],
+            "general_rules": [
+              "«Дія» означає одне натискання людини. Відкриття застосунку не рахується.",
+              "Першу дію видно без прокручування на екрані 375×667.",
+              "Вихід з тренування завжди з підтвердженням «Так, вийти» / «Ні, продовжити»."
+            ],
+            "source": {
+              "file": "docs/vymohy/stsenarii-zapusku.md",
+              "line": 13
+            }
+          }
+        },
+        {
+          "name": "Регістр і пробіли: goal=\" HOME \"",
+          "kind": "граничний",
+          "tool": "get_workout_flow",
+          "args": {
+            "goal": " HOME "
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "повернуто home",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "goal": "home",
+            "title": "тренування вдома з головної",
+            "persona": "Галина, 67. Новачок у смартфоні, хоче легку зарядку зранку.",
+            "start_from": "головна сторінка, план на сьогодні.",
+            "workout_id": "morning-joints",
+            "max_actions": 1,
+            "steps": [
+              {
+                "step": 1,
+                "text": "Відкрити GymAPP. Головна показує план на сьогодні: «Ранкова розминка для суглобів», 8 хвилин.",
+                "is_action": false
+              },
+              {
+                "step": 2,
+                "text": "Натиснути «Почати тренування».",
+                "is_action": true
+              },
+              {
+                "step": 3,
+                "text": "Відкривається екран тренування «Вправа 1 з 4», таймер іде і показує «Залишилось …».",
+                "is_action": false
+              }
+            ],
+            "actions_in_steps": 1,
+            "within_limit": true,
+            "success_criteria": [
+              "Кнопку «Почати тренування» видно без прокручування на екрані 375×667.",
+              "Після одного натискання таймер іде, а на екрані видно «Пауза».",
+              "«Пауза» зупиняє таймер, «Продовжити» запускає його з того самого місця.",
+              "На головну можна повернутися не більше ніж за 3 дії: «Пауза», «На головну», «Так, вийти».",
+              "Після виходу на головній з'являється «Продовжити тренування», прогрес не губиться."
+            ],
+            "general_rules": [
+              "«Дія» означає одне натискання людини. Відкриття застосунку не рахується.",
+              "Першу дію видно без прокручування на екрані 375×667.",
+              "Вихід з тренування завжди з підтвердженням «Так, вийти» / «Ні, продовжити»."
+            ],
+            "source": {
+              "file": "docs/vymohy/stsenarii-zapusku.md",
+              "line": 13
+            }
+          }
+        },
+        {
+          "name": "Невідома ціль goal=\"yoga\"",
+          "kind": "неправильний",
+          "tool": "get_workout_flow",
+          "args": {
+            "goal": "yoga"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "зрозуміле повідомлення",
+              "passed": true
+            },
+            {
+              "label": "список доступних цілей",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": {
+            "error": "Ціль «yoga» не описана в docs/vymohy/stsenarii-zapusku.md.",
+            "available_goals": [
+              {
+                "goal": "home",
+                "title": "тренування вдома з головної"
+              },
+              {
+                "goal": "chair",
+                "title": "тренування лише на стільці"
+              },
+              {
+                "goal": "short",
+                "title": "коротке тренування, коли мало часу"
+              },
+              {
+                "goal": "resume",
+                "title": "продовжити перерване тренування"
+              }
+            ],
+            "hint": "Передайте одну з доступних цілей, наприклад goal=\"home\"."
+          }
+        },
+        {
+          "name": "Порожня ціль goal=\"\"",
+          "kind": "неправильний",
+          "tool": "get_workout_flow",
+          "args": {
+            "goal": ""
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "пояснення українською",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool get_workout_flow: goal не може бути порожнім. Приклад: \"home\". at goal"
+        },
+        {
+          "name": "Ціль не рядок goal=42",
+          "kind": "неправильний",
+          "tool": "get_workout_flow",
+          "args": {
+            "goal": 42
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "пояснення про тип",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool get_workout_flow: goal має бути рядком, наприклад \"home\". at goal"
+        }
+      ]
+    },
+    "gym_design": {
+      "tools": [
+        {
+          "name": "get_button_tokens",
+          "description": "Повертає розміри, шрифт, кольори, контраст і відступи головної дії («Почати тренування») з реальних токенів design/styles.css і правил команди з docs/design-prompt.md. Аргументів немає.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "check_action_button",
+          "description": "Порівнює розміри кнопки з правилами команди GymAPP (мінімум 56×56 px, текст від 18 px, абсолютний мінімум WCAG 24 px) і повертає конкретні порушення з джерелом правила. Значення в CSS-пікселях.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 2000,
+                "description": "Ширина кнопки в px, наприклад 343."
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1000,
+                "description": "Висота кнопки в px, наприклад 64."
+              },
+              "font_size": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 200,
+                "description": "Розмір шрифту підпису в px, наприклад 20."
+              }
+            },
+            "required": [
+              "width",
+              "height",
+              "font_size"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "results": [
+        {
+          "name": "Токени головної кнопки",
+          "kind": "успішний",
+          "tool": "get_button_tokens",
+          "args": {},
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "мінімум 56×56",
+              "passed": true
+            },
+            {
+              "label": "повна ширина від 64 px",
+              "passed": true
+            },
+            {
+              "label": "шрифт 20 px, 700",
+              "passed": true
+            },
+            {
+              "label": "фон #1D5A38 з токена --accent-green",
+              "passed": true
+            },
+            {
+              "label": "контраст AAA",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "component": "Головна дія: <button class=\"btn btn-primary btn-full\">, наприклад «Почати тренування»",
+            "size": {
+              "min_width_px": 56,
+              "min_height_px": 56,
+              "full_width_min_height_px": 64,
+              "width": "100%",
+              "padding": "10px 14px",
+              "border": "2px solid #2B2924",
+              "border_radius_px": 10
+            },
+            "font": {
+              "family": "'Atkinson Hyperlegible Next', 'PT Sans', system-ui, sans-serif",
+              "size_px": 20,
+              "weight": 700,
+              "line_height": 1.2
+            },
+            "colors": {
+              "background": {
+                "token": "--accent-green",
+                "value": "#1D5A38"
+              },
+              "text": {
+                "token": "--text-on-accent",
+                "value": "#F7F4EE"
+              },
+              "border": {
+                "token": "--accent-green",
+                "value": "#1D5A38"
+              },
+              "pressed_background": {
+                "token": "--accent-green-active",
+                "value": "#144228"
+              }
+            },
+            "contrast": {
+              "text_on_background": 7.44,
+              "required_min": 4.5,
+              "level": "AAA"
+            },
+            "spacing": {
+              "icon_to_label_gap_px": 8,
+              "min_gap_between_buttons_px": 16
+            },
+            "team_rules": {
+              "min_button_width": {
+                "value": 56,
+                "source": "docs/design-prompt.md:59"
+              },
+              "min_button_height": {
+                "value": 56,
+                "source": "docs/design-prompt.md:59"
+              },
+              "min_gap_between_buttons": {
+                "value": 16,
+                "source": "docs/design-prompt.md:59"
+              },
+              "min_text_size": {
+                "value": 18,
+                "source": "docs/design-prompt.md:57"
+              },
+              "min_heading_size": {
+                "value": 28,
+                "source": "docs/design-prompt.md:57"
+              },
+              "radius_range": {
+                "value": [
+                  8,
+                  12
+                ],
+                "source": "docs/design-prompt.md:61"
+              },
+              "min_contrast": {
+                "value": 4.5,
+                "source": "docs/design-prompt.md:54"
+              },
+              "wcag_main_action_min": {
+                "value": 44,
+                "source": "docs/proekt-komanda-doslidzhennia.md:370"
+              },
+              "wcag_absolute_min": {
+                "value": 24,
+                "source": "docs/proekt-komanda-doslidzhennia.md:370"
+              }
+            },
+            "notes": [
+              {
+                "where": ".btn--compact (design/styles.css:361)",
+                "note": "font-size 17px менше за правило «основний текст від 18px» (docs/design-prompt.md:57). Стосується компактних кнопок (фільтри, «Текст», «Допомога»), не головної дії.",
+                "is_violation": true
+              },
+              {
+                "where": ".btn gap (design/styles.css:343)",
+                "note": "gap 8px це відстань між іконкою і підписом усередині кнопки. Між самими кнопками правило вимагає не менше 16px.",
+                "is_violation": false
+              }
+            ],
+            "sources": [
+              "design/styles.css:9 (:root токени)",
+              "design/styles.css:343 (.btn)",
+              "design/styles.css:367 (.btn-full)",
+              "design/styles.css:372 (.btn-primary)",
+              "docs/design-prompt.md"
+            ]
+          }
+        },
+        {
+          "name": "Кнопка 20×20 (шрифт 20)",
+          "kind": "неправильний",
+          "tool": "check_action_button",
+          "args": {
+            "width": 20,
+            "height": 20,
+            "font_size": 20
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "не проходить",
+              "passed": true
+            },
+            {
+              "label": "порушена ширина і висота",
+              "passed": true
+            },
+            {
+              "label": "порушено мінімум WCAG 24 px",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "input": {
+              "width": 20,
+              "height": 20,
+              "font_size": 20
+            },
+            "passed": false,
+            "verdict": "Кнопка не відповідає правилам: 4 порушень.",
+            "violations": [
+              {
+                "rule": "min_width_wcag_absolute",
+                "severity": "критично",
+                "actual_px": 20,
+                "required_px": 24,
+                "message": "Ширина 20px менше абсолютного мінімуму WCAG 24px. Людина 60+ промахнеться.",
+                "source": "docs/proekt-komanda-doslidzhennia.md:370"
+              },
+              {
+                "rule": "min_width",
+                "severity": "критично",
+                "actual_px": 20,
+                "required_px": 56,
+                "message": "Ширина 20px менше правила команди 56px. Збільште на 36px.",
+                "source": "docs/design-prompt.md:59"
+              },
+              {
+                "rule": "min_height_wcag_absolute",
+                "severity": "критично",
+                "actual_px": 20,
+                "required_px": 24,
+                "message": "Висота 20px менше абсолютного мінімуму WCAG 24px. Людина 60+ промахнеться.",
+                "source": "docs/proekt-komanda-doslidzhennia.md:370"
+              },
+              {
+                "rule": "min_height",
+                "severity": "критично",
+                "actual_px": 20,
+                "required_px": 56,
+                "message": "Висота 20px менше правила команди 56px. Збільште на 36px.",
+                "source": "docs/design-prompt.md:59"
+              }
+            ],
+            "warnings": [],
+            "checked_against": {
+              "min_width_px": 56,
+              "min_height_px": 56,
+              "min_font_size_px": 18,
+              "button_font_token_px": 20,
+              "wcag_absolute_min_px": 24
+            }
+          }
+        },
+        {
+          "name": "Правильна кнопка 343×64, шрифт 20",
+          "kind": "успішний",
+          "tool": "check_action_button",
+          "args": {
+            "width": 343,
+            "height": 64,
+            "font_size": 20
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "проходить",
+              "passed": true
+            },
+            {
+              "label": "0 порушень",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "input": {
+              "width": 343,
+              "height": 64,
+              "font_size": 20
+            },
+            "passed": true,
+            "verdict": "Кнопка відповідає правилам команди для головної дії.",
+            "violations": [],
+            "warnings": [],
+            "checked_against": {
+              "min_width_px": 56,
+              "min_height_px": 56,
+              "min_font_size_px": 18,
+              "button_font_token_px": 20,
+              "wcag_absolute_min_px": 24
+            }
+          }
+        },
+        {
+          "name": "Рівно на межі 56×56, шрифт 18",
+          "kind": "граничний",
+          "tool": "check_action_button",
+          "args": {
+            "width": 56,
+            "height": 56,
+            "font_size": 18
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "проходить",
+              "passed": true
+            },
+            {
+              "label": "попередження: шрифт менший за токен 20 px",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "input": {
+              "width": 56,
+              "height": 56,
+              "font_size": 18
+            },
+            "passed": true,
+            "verdict": "Кнопка відповідає правилам команди для головної дії.",
+            "violations": [],
+            "warnings": [
+              {
+                "rule": "button_font_token",
+                "actual_px": 18,
+                "expected_px": 20,
+                "message": "Шрифт 18px допустимий, але менший за токен головної кнопки 20px (design/styles.css:343)."
+              }
+            ],
+            "checked_against": {
+              "min_width_px": 56,
+              "min_height_px": 56,
+              "min_font_size_px": 18,
+              "button_font_token_px": 20,
+              "wcag_absolute_min_px": 24
+            }
+          }
+        },
+        {
+          "name": "Трохи менше межі: 55.5×56",
+          "kind": "граничний",
+          "tool": "check_action_button",
+          "args": {
+            "width": 55.5,
+            "height": 56,
+            "font_size": 20
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "не проходить",
+              "passed": true
+            },
+            {
+              "label": "лише ширина",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "input": {
+              "width": 55.5,
+              "height": 56,
+              "font_size": 20
+            },
+            "passed": false,
+            "verdict": "Кнопка не відповідає правилам: 1 порушень.",
+            "violations": [
+              {
+                "rule": "min_width",
+                "severity": "серйозно",
+                "actual_px": 55.5,
+                "required_px": 56,
+                "message": "Ширина 55.5px менше правила команди 56px. Збільште на 0.5px.",
+                "source": "docs/design-prompt.md:59"
+              }
+            ],
+            "warnings": [],
+            "checked_against": {
+              "min_width_px": 56,
+              "min_height_px": 56,
+              "min_font_size_px": 18,
+              "button_font_token_px": 20,
+              "wcag_absolute_min_px": 24
+            }
+          }
+        },
+        {
+          "name": "Від'ємна ширина",
+          "kind": "неправильний",
+          "tool": "check_action_button",
+          "args": {
+            "width": -5,
+            "height": 56,
+            "font_size": 20
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "пояснення",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool check_action_button: width має бути більше 0 px. at width"
+        },
+        {
+          "name": "Текст замість числа і пропущений font_size",
+          "kind": "неправильний",
+          "tool": "check_action_button",
+          "args": {
+            "width": "велика",
+            "height": 56
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "пояснення про число",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool check_action_button: width має бути числом у пікселях, наприклад 56. at width\nfont_size має бути числом у пікселях, наприклад 56. at font_size"
+        }
+      ]
+    },
+    "gym_api": {
+      "tools": [
+        {
+          "name": "find_workouts",
+          "description": "Фільтрує каталог сайту (app/data.js) за максимальною тривалістю і рівнем. Рівні: beginner (Початковий), intermediate (Середній). Повертає список від найкоротшого. Порожній список означає, що таких тренувань у каталозі немає.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "max_minutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 180,
+                "description": "Максимальна тривалість тренування в хвилинах (1–180)."
+              },
+              "level": {
+                "type": "string",
+                "enum": [
+                  "beginner",
+                  "intermediate"
+                ],
+                "description": "Рівень складності: beginner (Початковий), intermediate (Середній)."
+              }
+            },
+            "required": [
+              "max_minutes",
+              "level"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        },
+        {
+          "name": "workout_details",
+          "description": "Повертає опис, тривалість, рівень і послідовність вправ тренування з каталогу сайту. Невідомий id повертає помилку зі списком наявних id, без вигаданих даних.",
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "workout_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z0-9-]+$",
+                "description": "Ідентифікатор тренування з find_workouts, наприклад \"quick-five\"."
+              }
+            },
+            "required": [
+              "workout_id"
+            ],
+            "$schema": "http://json-schema.org/draft-07/schema#"
+          }
+        }
+      ],
+      "results": [
+        {
+          "name": "До 5 хв для початківця",
+          "kind": "успішний",
+          "tool": "find_workouts",
+          "args": {
+            "max_minutes": 5,
+            "level": "beginner"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "знайдено 1",
+              "passed": true
+            },
+            {
+              "label": "це quick-five",
+              "passed": true
+            },
+            {
+              "label": "тривалість ≤ 5",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "query": {
+              "max_minutes": 5,
+              "level": "beginner",
+              "level_label": "Початковий"
+            },
+            "count": 1,
+            "workouts": [
+              {
+                "id": "quick-five",
+                "title": "Швидка розминка на 5 хвилин",
+                "duration_minutes": 5,
+                "level": "beginner",
+                "level_label": "Початковий",
+                "pace": "Дуже легкий",
+                "chair": "Можна сидячи",
+                "exercises_count": 4,
+                "recommended_today": false
+              }
+            ],
+            "message": "Знайдено 1. Відкрити деталі: workout_details з id.",
+            "source": "app/data.js"
+          }
+        },
+        {
+          "name": "Відкрити знайдене за id",
+          "kind": "успішний",
+          "tool": "workout_details",
+          "args": {
+            "workout_id": "quick-five"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "немає помилки",
+              "passed": true
+            },
+            {
+              "label": "назва з каталогу",
+              "passed": true
+            },
+            {
+              "label": "4 вправи по порядку",
+              "passed": true
+            },
+            {
+              "label": "сума вправ = 5 хв",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "id": "quick-five",
+            "title": "Швидка розминка на 5 хвилин",
+            "description": "Чотири короткі вправи сидячи, коли часу мало: шия, плечі, руки й ноги.",
+            "duration_minutes": 5,
+            "exercises_total_seconds": 300,
+            "duration_matches_exercises": true,
+            "level": "beginner",
+            "level_label": "Початковий",
+            "pace": "Дуже легкий",
+            "format": "Вдома",
+            "chair": "Можна сидячи",
+            "exercises": [
+              {
+                "order": 1,
+                "id": "quick-neck",
+                "title": "Повільні повороти голови",
+                "duration_seconds": 75,
+                "chair": "Можна сидячи",
+                "how_to": "Сядьте рівно, опустіть плечі. Повільно поверніть голову праворуч, потім ліворуч. Не поспішайте і дихайте спокійно."
+              },
+              {
+                "order": 2,
+                "id": "quick-shoulders",
+                "title": "Кола плечима",
+                "duration_seconds": 75,
+                "chair": "Можна сидячи",
+                "how_to": "Руки вільно вздовж тіла. Повільно описуйте плечима кола назад. Якщо незручно, просто підніміть і опустіть плечі."
+              },
+              {
+                "order": 3,
+                "id": "quick-arms",
+                "title": "Руки вперед на вдиху",
+                "duration_seconds": 75,
+                "chair": "Можна сидячи",
+                "how_to": "На вдиху підніміть руки перед собою до зручної висоти. На видиху повільно опустіть. Не піднімайте вище, ніж комфортно."
+              },
+              {
+                "order": 4,
+                "id": "quick-knees",
+                "title": "Коліна по черзі",
+                "duration_seconds": 75,
+                "chair": "Лише на стільці",
+                "how_to": "Тримайтеся руками за край стійкого стільця. По черзі трохи підніміть праве і ліве коліно та м’яко поставте стопу."
+              }
+            ],
+            "on_site": "https://denis0958724.github.io/GymAPP/app/#exercises → картка «Швидка розминка на 5 хвилин»",
+            "source": "app/data.js"
+          }
+        },
+        {
+          "name": "Ліміт менший за найкоротше: 4 хв",
+          "kind": "граничний",
+          "tool": "find_workouts",
+          "args": {
+            "max_minutes": 4,
+            "level": "beginner"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "не помилка, а порожній список",
+              "passed": true
+            },
+            {
+              "label": "підказка про найкоротше",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "query": {
+              "max_minutes": 4,
+              "level": "beginner",
+              "level_label": "Початковий"
+            },
+            "count": 0,
+            "workouts": [],
+            "message": "У каталозі немає тренувань рівня «Початковий» до 4 хв. Найкоротше цього рівня триває 5 хв.",
+            "source": "app/data.js"
+          }
+        },
+        {
+          "name": "Рівно на межі: 12 хв, середній рівень",
+          "kind": "граничний",
+          "tool": "find_workouts",
+          "args": {
+            "max_minutes": 12,
+            "level": "intermediate"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "знайдено back-stretch",
+              "passed": true
+            }
+          ],
+          "isError": false,
+          "response": {
+            "query": {
+              "max_minutes": 12,
+              "level": "intermediate",
+              "level_label": "Середній"
+            },
+            "count": 1,
+            "workouts": [
+              {
+                "id": "back-stretch",
+                "title": "Спокійна розтяжка для спини",
+                "duration_minutes": 12,
+                "level": "intermediate",
+                "level_label": "Середній",
+                "pace": "Помірний",
+                "chair": "Можна сидячи",
+                "exercises_count": 5,
+                "recommended_today": false
+              }
+            ],
+            "message": "Знайдено 1. Відкрити деталі: workout_details з id.",
+            "source": "app/data.js"
+          }
+        },
+        {
+          "name": "Невідомий рівень \"expert\"",
+          "kind": "неправильний",
+          "tool": "find_workouts",
+          "args": {
+            "max_minutes": 5,
+            "level": "expert"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "список рівнів",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool find_workouts: level має бути одним із: beginner (Початковий), intermediate (Середній). at level"
+        },
+        {
+          "name": "Дробові хвилини 5.5",
+          "kind": "неправильний",
+          "tool": "find_workouts",
+          "args": {
+            "max_minutes": 5.5,
+            "level": "beginner"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "пояснення",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool find_workouts: max_minutes має бути цілим числом хвилин. at max_minutes"
+        },
+        {
+          "name": "Невідомий id \"yoga-999\"",
+          "kind": "неправильний",
+          "tool": "workout_details",
+          "args": {
+            "workout_id": "yoga-999"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "немає вигаданих даних",
+              "passed": true
+            },
+            {
+              "label": "список наявних id",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": {
+            "error": "Тренування з id «yoga-999» немає в каталозі app/data.js.",
+            "available_ids": [
+              "morning-joints",
+              "chair-light",
+              "back-stretch",
+              "quick-five"
+            ],
+            "hint": "Знайдіть id через find_workouts."
+          }
+        },
+        {
+          "name": "id з недозволеними символами",
+          "kind": "неправильний",
+          "tool": "workout_details",
+          "args": {
+            "workout_id": "Quick Five!"
+          },
+          "passed": true,
+          "checks": [
+            {
+              "label": "isError",
+              "passed": true
+            },
+            {
+              "label": "пояснення формату",
+              "passed": true
+            }
+          ],
+          "isError": true,
+          "response": "MCP error -32602: Input validation error: Invalid arguments for tool workout_details: workout_id містить лише малі латинські літери, цифри і дефіс. at workout_id"
+        }
+      ]
+    }
+  }
+}

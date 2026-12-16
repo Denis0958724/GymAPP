@@ -329,6 +329,7 @@ function renderExercises() {
         <span class="badge">${formatMinutesText(workout.durationMinutes)}</span>
         <span class="badge">${workout.exercises.length} ${workout.exercises.length === 5 ? 'вправ' : 'вправи'}</span>
         <span class="badge">${workout.pace} темп</span>
+        <span class="badge" data-level="${workout.level}">Рівень: ${workout.levelLabel}</span>
       </div>
       <button type="button" class="${btnClass}" data-select-workout="${workout.id}">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>

@@ -1,0 +1,19 @@
+{
+  "name": "gymapp-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Три MCP-сервери команди GymAPP: gym_product (PM), gym_design (дизайн), gym_api (каталог тренувань)",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "product": "node gym_product/server.js",
+    "design": "node gym_design/server.js",
+    "api": "node gym_api/server.js",
+    "test": "node tests/run-tests.js",
+    "scenario": "node tests/spilnyi-stsenarii.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
