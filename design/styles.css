@@ -1105,6 +1105,30 @@ button:focus-visible {
   font-weight: 700;
 }
 
+.swatch-sample--page {
+  background-color: var(--bg-screen);
+  color: var(--text-primary);
+}
+
+.swatch-sample--card {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.swatch-sample--green {
+  background-color: var(--accent-green);
+  color: var(--text-on-accent);
+}
+
+.swatch-sample--terracotta {
+  background-color: var(--accent-terracotta);
+  color: var(--text-on-accent);
+}
+
+.preview-large-text {
+  font-size: 22px;
+}
+
 .swatch-info {
   padding: 14px 16px;
   display: flex;
