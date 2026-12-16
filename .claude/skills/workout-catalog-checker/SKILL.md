@@ -25,7 +25,9 @@ MCP-сервер `gym_api` (`mcp/gym_api/server.js`, підключення в `
 | `find_workouts(max_minutes, level)` | `max_minutes`: ціле 1–180; `level`: `beginner` або `intermediate` | список тренувань від найкоротшого; порожній список із підказкою про найкоротше, якщо нічого немає |
 | `workout_details(workout_id)` | id з `find_workouts`, лише `a-z`, `0-9`, `-` | опис, тривалість, рівень, вправи по порядку, `duration_matches_exercises` |
 
-Для порівняння із сайтом: Playwright (`tests/pryimalnyi-stsenarii.cjs`, `mcp/tests/spilnyi-stsenarii.js`).
+Скрипт Skill для всього каталогу: `node .claude/skills/workout-catalog-checker/scripts/check_catalog.mjs` (дані через `gym_api`, звірка із сайтом на 375×667 через Playwright, звіт у `docs/skills/workout-catalog-checker/Catalog_Check_Report.md`).
+
+Інші перевірки сайту: `tests/pryimalnyi-stsenarii.cjs`, `mcp/tests/spilnyi-stsenarii.js`.
 
 ## Алгоритм
 
@@ -34,7 +36,7 @@ MCP-сервер `gym_api` (`mcp/gym_api/server.js`, підключення в `
    - `duration_matches_exercises` дорівнює `true` (тривалість на картці = сума вправ);
    - у кожної вправи є позначка «Можна сидячи» або «Лише на стільці»;
    - назви і підказки українською, без англіцизмів.
-3. Відкрий сайт на 375×667 (`python -m http.server 8765`, далі `http://localhost:8765/app/`), натисни «Підібрати інші вправи» і звір картку: назву, «N хвилин», кількість вправ, «Рівень: …». Потім натисни «Обрати комплекс» і звір «Вправа 1 з N», назву першої вправи і таймер.
+3. Запусти скрипт Skill (див. «Інструменти») або відкрий сайт на 375×667 (`python -m http.server 8765`, далі `http://localhost:8765/app/`), натисни «Підібрати інші вправи» і звір картку: назву, «N хвилин», кількість вправ, «Рівень: …». Потім натисни «Обрати комплекс» і звір «Вправа 1 з N», назву першої вправи і таймер.
 4. Запусти `cd mcp && npm test` і `node tests/pryimalnyi-stsenarii.cjs`. Обидва мають бути зеленими.
 5. Запиши результат: що перевірено, які розбіжності, що виправлено.
 

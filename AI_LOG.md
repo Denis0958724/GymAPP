@@ -37,7 +37,12 @@
 - **Персональний Skill:** [workout-catalog-checker](.claude/skills/workout-catalog-checker/SKILL.md)
 - **MCP-сервер:** [`gym_api`](mcp/gym_api/server.js): `find_workouts(max_minutes, level)`, `workout_details(workout_id)`. Імпортує той самий `app/data.js`, що й сайт.
 - **Тест сервера:** [mcp/reports/gym_api.md](mcp/reports/gym_api.md), 8 з 8 викликів.
-- *Примітка:* деталі ручного запуску і висновок автор дописує перед захистом.
+- **Запуск Skill з MCP:** [execution-proof.md](docs/skills/workout-catalog-checker/execution-proof.md), звіт [Catalog_Check_Report.md](docs/skills/workout-catalog-checker/Catalog_Check_Report.md), [скріншоти](docs/skills/workout-catalog-checker/screenshots). Запуск виконав Claude за дорученням команди (у Nerty677 закінчився ліміт); Nerty677 переглядає результат і сам показує сервер на захисті.
+- **Фактично використані інструменти:** MCP `gym_api` (12 викликів у скрипті + 2 у агента), Playwright (Chromium, 375×667), Claude Code у режимі `claude -p`, Node.js.
+- **Короткий висновок:**
+  - **Що перевірено:** усі 4 тренування каталогу через `gym_api` і на сайті: назва, тривалість, кількість вправ, рівень, «Вправа 1 з N», перша вправа, таймер, фільтр «Лише на стільці». Результат 30 з 30 збігів, у даних 0 знахідок.
+  - **Що виправлено:** на картках був жорстко заданий відмінок («вправ» лише для 5, «комплекси» для будь-якої кількості), тож нове тренування з 1 або 6 вправами показало б «6 вправи». Додано `pluralUk` в `app/timer.js`. Після виправлення: сайт 32 з 32, MCP 22 з 22, каталог 30 з 30.
+  - **Обмеження:** не перевірялося на реальних телефонах і з екранними читачами.
 
 ---
 
